@@ -170,8 +170,10 @@ Only email for leads whose result is `built`, and only before `expires_at`.
 
 - Send from **a separate outreach domain**, never the preview domain, with SPF, DKIM and DMARC set up and the domain warmed up.
 - Keep it short and personal: their business name, one line on why (customers search online and find nothing), the **mobile screenshot**, and the **preview link**.
+- **Say how long the preview stays up.** Every preview is online for 30 days. In the email, give the actual end date from `expires_at` in the latest result, written as a plain date, e.g. "Your preview stays up until January 22." Always read `expires_at` fresh from the result, because a revision resets it.
+- Keep it factual and friendly, not pushy. No countdown language, no "act now", no fake scarcity.
 - Every email needs an **unsubscribe link** and a **physical mailing address**.
-- At most **one follow-up**, 4 to 7 days later. Then stop.
+- At most **one follow-up**, 4 to 7 days later. In the follow-up, mention the same end date again. Then stop.
 - If anyone unsubscribes or asks not to be contacted, never email them again.
 
 ## 6. Recording outcomes
