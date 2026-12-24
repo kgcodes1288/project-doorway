@@ -92,6 +92,8 @@ async function track(request, env, slug, path, res) {
   const visitor = [...new Uint8Array(digest)].slice(0, 6).map((b) => b.toString(16).padStart(2, "0")).join("");
   let ref = "";
   try { ref = new URL(request.headers.get("Referer") || "").hostname; } catch {}
+  // Visits from our own dashboard are not owner activity.
+  if (ref === "kasafamily.world") return;
   env.EVENTS.writeDataPoint({
     indexes: [slug],
     blobs: [slug, kind, agent, device, cf.country || "", cf.region || "", cf.city || "", visitor, ref, path.slice(0, 100), ua.slice(0, 200)],

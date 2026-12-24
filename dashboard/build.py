@@ -83,6 +83,7 @@ def main():
     for lead_id, L in leads.items():
         r = load(LEADS_REPO / "results" / f"{lead_id}.json", {})
         L.update(status=r.get("status", "queued"), revision=r.get("revision"), preview_url=r.get("preview_url"),
+                 screenshot=(r.get("screenshots") or {}).get("desktop"),
                  expires_at=r.get("expires_at"), result_at=r.get("updated_at"))
         o = load(LEADS_REPO / "outcomes" / f"{lead_id}.json", {})
         evs = sorted((e for e in o.get("events", []) if isinstance(e, dict) and e.get("type")),
