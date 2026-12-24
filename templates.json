@@ -1,0 +1,11 @@
+{
+  "trades": {
+    "home_services": { "label": "Plumbing, electrical, HVAC, handyman, cleaning", "status": "planned" },
+    "restaurant": { "label": "Restaurants, cafes, bakeries, food trucks", "status": "planned" },
+    "salon": { "label": "Hair, nails, barbers, spas", "status": "planned" },
+    "auto": { "label": "Auto repair, tires, detailing", "status": "planned" },
+    "health": { "label": "Dental, chiropractic, physio, clinics", "status": "planned" },
+    "fitness": { "label": "Gyms, yoga, martial arts studios", "status": "planned" },
+    "retail": { "label": "Local shops and boutiques", "status": "planned" }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kgcodes1288/project-doorway/schema/result.schema.json",
+  "title": "Result",
+  "description": "Written by the factory after it processes a lead.",
+  "type": "object",
+  "required": ["lead_id", "status", "revision", "updated_at"],
+  "additionalProperties": false,
+  "properties": {
+    "lead_id": { "type": "string" },
+    "status": {
+      "enum": ["built", "invalid", "unsupported", "needs_review", "failed", "expired"],
+      "description": "built: preview is live. invalid: lead failed schema checks. unsupported: trade has no template. needs_review: QA failed twice, a person will look. failed: build error. expired: preview removed after 30 days."
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Starts at 1, goes up each time revision_notes triggers a rebuild."
+    },
+    "preview_url": { "type": "string", "format": "uri" },
+    "screenshots": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "desktop": { "type": "string", "format": "uri" },
+        "mobile": { "type": "string", "format": "uri" }
+      }
+    },
+    "template": { "type": "string", "description": "Trade template used." },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "message": {
+      "type": "string",
+      "description": "Why the lead was invalid, unsupported or failed, or what changed in a revision."
+    },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

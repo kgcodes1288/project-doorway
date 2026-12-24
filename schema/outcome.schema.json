@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kgcodes1288/project-doorway/schema/outcome.schema.json",
+  "title": "Outcome",
+  "description": "Written by the lead agent to track outreach for a lead.",
+  "type": "object",
+  "required": ["lead_id", "events"],
+  "additionalProperties": false,
+  "properties": {
+    "lead_id": { "type": "string" },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "at"],
+        "additionalProperties": false,
+        "properties": {
+          "type": { "enum": ["emailed", "followed_up", "replied", "revision_requested", "paid", "live", "declined", "unsubscribed"] },
+          "at": { "type": "string", "format": "date-time" },
+          "note": { "type": "string", "maxLength": 1000 }
+        }
+      }
+    }
+  }
+}

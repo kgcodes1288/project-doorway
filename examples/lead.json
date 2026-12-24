@@ -1,0 +1,30 @@
+{
+  "lead_id": "example-plumbing-austin",
+  "business_name": "Example Plumbing Co",
+  "trade": "home_services",
+  "tagline_hint": "family owned since 1998",
+  "address": {
+    "street": "123 Sample St",
+    "city": "Austin",
+    "region": "TX",
+    "postal_code": "78701",
+    "country": "US"
+  },
+  "service_area": ["Austin", "Round Rock", "Pflugerville"],
+  "phone": "+1 512 555 0142",
+  "hours": {
+    "mon": "07:00-18:00",
+    "tue": "07:00-18:00",
+    "wed": "07:00-18:00",
+    "thu": "07:00-18:00",
+    "fri": "07:00-18:00",
+    "sat": "08:00-12:00",
+    "sun": "closed"
+  },
+  "services": ["Leak repair", "Water heater install", "Drain cleaning", "Emergency calls"],
+  "rating": { "stars": 4.8, "count": 112 },
+  "reviews": [
+    { "author_first_name": "Maria", "stars": 5, "text": "Came out the same day and fixed our water heater. Fair price." }
+  ],
+  "source": { "kind": "manual", "found_at": "2026-12-24T10:00:00-08:00" }
+}

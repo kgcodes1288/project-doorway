@@ -1,0 +1,13 @@
+{
+  "lead_id": "example-plumbing-austin",
+  "status": "built",
+  "revision": 1,
+  "preview_url": "https://example-plumbing-austin.preview.example",
+  "screenshots": {
+    "desktop": "https://example-plumbing-austin.preview.example/_doorway/desktop.png",
+    "mobile": "https://example-plumbing-austin.preview.example/_doorway/mobile.png"
+  },
+  "template": "home_services",
+  "expires_at": "2027-01-23T10:05:00-08:00",
+  "updated_at": "2026-12-24T10:05:00-08:00"
+}
