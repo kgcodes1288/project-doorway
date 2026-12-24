@@ -18,6 +18,8 @@ The factory (run by Karthick) builds and hosts the sites. You never talk to the 
 **Leads repo (private):** `kgcodes1288/project-doorway-leads`
 **Schemas and docs (public):** https://github.com/kgcodes1288/project-doorway
 
+**Updates: read first, every session.** Karthick posts changes to the format or process in the `instructions/` folder of the leads repo. At the start of every session, read `instructions/README.md` and every file it lists. Instructions there override this guide where they differ, and the newest one wins.
+
 ## 1. Access
 
 You get a GitHub **fine-grained personal access token** limited to the leads repo, with **Contents: read and write** permission. Nothing else.
@@ -205,7 +207,7 @@ If an owner wants something changed before deciding:
 
 ## 8. Rules
 
-**Write only to `leads/` and `outcomes/`. Never create, edit or delete anything in `results/`.**
+**Write only to `leads/` and `outcomes/`. Never create, edit or delete anything in `results/` or `instructions/`.**
 
 Also:
 - Never overwrite or delete another lead file, except to add `revision_notes`.
