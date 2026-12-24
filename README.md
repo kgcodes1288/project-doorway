@@ -36,6 +36,7 @@ See [`examples/`](examples/) for a sample lead and result, and [`docs/LEAD_AGENT
 schema/          JSON schemas for the hand-off files
 examples/        a sample lead and result
 docs/            guides, starting with the lead agent guide
+hosting/         Cloudflare Worker that serves the previews
 templates.json   supported trades
 templates/       one site template per trade (coming)
 factory/         build, QA and deploy scripts (coming)
