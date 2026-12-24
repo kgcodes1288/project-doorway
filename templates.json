@@ -7,9 +7,21 @@
       "services_heading": "Services",
       "default_cta": "Call for a quote",
       "palettes": {
-        "navy": { "primary": "#0f4c81", "accent": "#f59e0b", "tint": "#eef4fa" },
-        "forest": { "primary": "#14532d", "accent": "#f97316", "tint": "#eef7f0" },
-        "slate": { "primary": "#1e293b", "accent": "#38bdf8", "tint": "#f1f5f9" }
+        "navy": {
+          "primary": "#0f4c81",
+          "accent": "#f59e0b",
+          "tint": "#eef4fa"
+        },
+        "forest": {
+          "primary": "#14532d",
+          "accent": "#f97316",
+          "tint": "#eef7f0"
+        },
+        "slate": {
+          "primary": "#1e293b",
+          "accent": "#38bdf8",
+          "tint": "#f1f5f9"
+        }
       }
     },
     "restaurant": {
@@ -19,9 +31,21 @@
       "services_heading": "On the menu",
       "default_cta": "Call to order",
       "palettes": {
-        "tomato": { "primary": "#9a3412", "accent": "#fbbf24", "tint": "#fdf4ee" },
-        "olive": { "primary": "#3f6212", "accent": "#facc15", "tint": "#f6f8ee" },
-        "wine": { "primary": "#7f1d1d", "accent": "#fcd34d", "tint": "#fbf1f1" }
+        "tomato": {
+          "primary": "#9a3412",
+          "accent": "#fbbf24",
+          "tint": "#fdf4ee"
+        },
+        "olive": {
+          "primary": "#3f6212",
+          "accent": "#facc15",
+          "tint": "#f6f8ee"
+        },
+        "wine": {
+          "primary": "#7f1d1d",
+          "accent": "#fcd34d",
+          "tint": "#fbf1f1"
+        }
       }
     },
     "salon": {
@@ -31,14 +55,118 @@
       "services_heading": "Services",
       "default_cta": "Call to book",
       "palettes": {
-        "blush": { "primary": "#9d174d", "accent": "#f9a8d4", "tint": "#fdf2f7" },
-        "sage": { "primary": "#3f5f4a", "accent": "#d6c3a8", "tint": "#f3f6f3" },
-        "plum": { "primary": "#581c87", "accent": "#f0abfc", "tint": "#f7f1fb" }
+        "blush": {
+          "primary": "#9d174d",
+          "accent": "#f9a8d4",
+          "tint": "#fdf2f7"
+        },
+        "sage": {
+          "primary": "#3f5f4a",
+          "accent": "#d6c3a8",
+          "tint": "#f3f6f3"
+        },
+        "plum": {
+          "primary": "#581c87",
+          "accent": "#f0abfc",
+          "tint": "#f7f1fb"
+        }
       }
     },
-    "auto": { "label": "Auto repair, tires, detailing", "status": "planned" },
-    "health": { "label": "Dental, chiropractic, physio, clinics", "status": "planned" },
-    "fitness": { "label": "Gyms, yoga, martial arts studios", "status": "planned" },
-    "retail": { "label": "Local shops and boutiques", "status": "planned" }
+    "auto": {
+      "label": "Auto repair, tires, detailing",
+      "status": "ready",
+      "schema_type": "AutoRepair",
+      "services_heading": "Services",
+      "default_cta": "Call for a quote",
+      "palettes": {
+        "garage": {
+          "primary": "#1f2937",
+          "accent": "#ef4444",
+          "tint": "#f3f4f6"
+        },
+        "racing": {
+          "primary": "#7f1d1d",
+          "accent": "#facc15",
+          "tint": "#fbf1f1"
+        },
+        "steel": {
+          "primary": "#1e3a5f",
+          "accent": "#f97316",
+          "tint": "#eef3f8"
+        }
+      }
+    },
+    "health": {
+      "label": "Dental, chiropractic, physio, clinics",
+      "status": "ready",
+      "schema_type": "MedicalBusiness",
+      "services_heading": "Services",
+      "default_cta": "Call to book",
+      "palettes": {
+        "teal": {
+          "primary": "#0f5e63",
+          "accent": "#5eead4",
+          "tint": "#eef7f7"
+        },
+        "calm": {
+          "primary": "#1e4e8c",
+          "accent": "#93c5fd",
+          "tint": "#eff5fc"
+        },
+        "sage": {
+          "primary": "#3f5f4a",
+          "accent": "#bbf7d0",
+          "tint": "#f3f6f3"
+        }
+      }
+    },
+    "fitness": {
+      "label": "Gyms, yoga, martial arts studios",
+      "status": "ready",
+      "schema_type": "ExerciseGym",
+      "services_heading": "Classes and training",
+      "default_cta": "Call to get started",
+      "palettes": {
+        "power": {
+          "primary": "#111827",
+          "accent": "#22c55e",
+          "tint": "#f3f4f6"
+        },
+        "energy": {
+          "primary": "#9a3412",
+          "accent": "#fbbf24",
+          "tint": "#fdf4ee"
+        },
+        "zen": {
+          "primary": "#4c1d95",
+          "accent": "#c4b5fd",
+          "tint": "#f5f3ff"
+        }
+      }
+    },
+    "retail": {
+      "label": "Local shops and boutiques",
+      "status": "ready",
+      "schema_type": "Store",
+      "services_heading": "What you'll find",
+      "default_cta": "Call or stop by",
+      "palettes": {
+        "classic": {
+          "primary": "#3b2f2f",
+          "accent": "#d4a373",
+          "tint": "#faf6f1"
+        },
+        "fresh": {
+          "primary": "#14532d",
+          "accent": "#f9a8d4",
+          "tint": "#f0f7f2"
+        },
+        "bright": {
+          "primary": "#1e3a8a",
+          "accent": "#fbbf24",
+          "tint": "#eff4ff"
+        }
+      }
+    }
   }
 }

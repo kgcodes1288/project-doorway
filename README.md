@@ -44,4 +44,4 @@ factory/         build, QA and deploy script plus its systemd timer
 
 ## Status
 
-Live. The factory runs on a home server every 2 minutes: it builds new leads with Claude Code, checks each site in a headless browser, deploys it to `<lead_id>.doorwaysite.com`, and pushes the result. Templates ready: home services, restaurant, salon.
+Live. The factory runs on a home server every 2 minutes: it builds new leads with Claude Code, checks each site in a headless browser, deploys it to `<lead_id>.doorwaysite.com`, and pushes the result. Templates ready for all 7 trades: home services, restaurant, salon, auto, health, fitness, retail.

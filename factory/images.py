@@ -58,6 +58,21 @@ CATEGORIES = {
     "nails": (["salon"], "manicure nail polish", "nails, manicures, pedicures"),
     "spa": (["salon"], "spa stones towels", "spas, massage, facials, relaxation"),
     "beauty": (["salon"], "makeup brushes cosmetics", "makeup, lashes, brows, beauty"),
+    "auto_shop": (["auto"], "auto repair shop garage", "auto repair shops, garages, general repair"),
+    "engine": (["auto"], "car engine bay", "engines, diagnostics, tune ups, oil changes, maintenance"),
+    "tires": (["auto"], "car tires wheel", "tires, wheels, alignment, brakes"),
+    "detailing": (["auto"], "car detailing polish", "detailing, car wash, paint care"),
+    "dental": (["health"], "dental clinic chair", "dentists, teeth cleaning, dental care"),
+    "clinic": (["health"], "medical clinic room", "clinics, doctors, exams, general care"),
+    "therapy": (["health"], "physiotherapy treatment room", "chiropractic, physical therapy, massage therapy"),
+    "wellness": (["health"], "stethoscope health care", "health and wellness in general"),
+    "gym": (["fitness"], "gym equipment weights", "gyms, weights, strength training"),
+    "yoga": (["fitness"], "yoga studio mat", "yoga, pilates, stretching"),
+    "martial": (["fitness"], "martial arts dojo", "martial arts, boxing, self defense"),
+    "cardio": (["fitness"], "treadmill fitness", "cardio, conditioning, group classes"),
+    "boutique": (["retail"], "clothing boutique store", "clothing, boutiques, fashion"),
+    "gifts": (["retail"], "gift shop shelves", "gifts, home goods, decor"),
+    "florist": (["retail"], "flower shop bouquets", "flowers, florists, plants"),
 }
 
 

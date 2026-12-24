@@ -1,4 +1,36 @@
 {
+ "auto_shop": [
+  {
+   "id": 1868726,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/auto-car-garage-auto-shop-vintage-1868726/",
+   "user": "Pexels"
+  },
+  {
+   "id": 4804725,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/antique-car-garage-repair-dare-4804725/",
+   "user": "kampfmonchichi"
+  },
+  {
+   "id": 4891950,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/vw-volkswagen-beetle-retro-classic-4891950/",
+   "user": "kampfmonchichi"
+  },
+  {
+   "id": 2191184,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/car-service-auto-cars-hundred-2191184/",
+   "user": "autotop_service"
+  },
+  {
+   "id": 3758513,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/workshop-aks-measured-track-set-3758513/",
+   "user": "delphinmedia"
+  }
+ ],
  "bakery": [
   {
    "id": 1284438,
@@ -243,6 +275,56 @@
    "user": "stux"
   }
  ],
+ "boutique": [
+  {
+   "id": 1850082,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/hangers-clothing-shopping-market-1850082/",
+   "user": "Pexels"
+  },
+  {
+   "id": 1839935,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/clothes-clothing-fashion-store-1839935/",
+   "user": "Pexels"
+  },
+  {
+   "id": 906722,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/store-clothes-shopping-mall-906722/",
+   "user": "jarmoluk"
+  },
+  {
+   "id": 1338629,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/store-clothes-clothing-line-1338629/",
+   "user": "1139623"
+  },
+  {
+   "id": 2597205,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/blouse-clothing-dress-fashion-2597205/",
+   "user": "StockSnap"
+  },
+  {
+   "id": 606993,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/merry-christmas-shopping-clothing-606993/",
+   "user": "markusspiske"
+  },
+  {
+   "id": 2428521,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/tshirt-shirt-clothes-casual-2428521/",
+   "user": "ranjatm"
+  },
+  {
+   "id": 3987460,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/clothes-hangers-shop-shopping-3987460/",
+   "user": "OrnaW"
+  }
+ ],
  "burger": [
   {
    "id": 6059931,
@@ -293,6 +375,56 @@
    "user": "LAWJR"
   }
  ],
+ "cardio": [
+  {
+   "id": 595597,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/gym-training-sports-fitness-595597/",
+   "user": "andremcenroe"
+  },
+  {
+   "id": 5977600,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/gym-fitness-equipment-sport-5977600/",
+   "user": "20135625"
+  },
+  {
+   "id": 5000169,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/gym-fitness-treadmill-workout-5000169/",
+   "user": "lewisgoodphotos"
+  },
+  {
+   "id": 526995,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/gym-exercise-equipment-treamills-526995/",
+   "user": "Sendoku"
+  },
+  {
+   "id": 5030966,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/treadmill-workout-fitness-gym-5030966/",
+   "user": "lewisgoodphotos"
+  },
+  {
+   "id": 4998981,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/fitness-gym-active-workout-4998981/",
+   "user": "lewisgoodphotos"
+  },
+  {
+   "id": 5031689,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/home-workout-gym-exercise-fitness-5031689/",
+   "user": "lewisgoodphotos"
+  },
+  {
+   "id": 5030857,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/workout-gym-treadmill-fitness-5030857/",
+   "user": "lewisgoodphotos"
+  }
+ ],
  "cleaning": [
   {
    "id": 5096377,
@@ -341,6 +473,20 @@
    "license": "Pixabay Content License",
    "page": "https://pixabay.com/photos/chore-clean-cleaner-cleaning-5073820/",
    "user": "ds_30"
+  }
+ ],
+ "clinic": [
+  {
+   "id": 1338585,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/hospital-ward-hospital-1338585/",
+   "user": "vitalworks"
+  },
+  {
+   "id": 548143,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/treatment-room-clinic-doctor-548143/",
+   "user": "DanielCubas"
   }
  ],
  "coffee": [
@@ -443,6 +589,56 @@
    "user": "paulbr75"
   }
  ],
+ "dental": [
+  {
+   "id": 2589771,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/dentist-dental-chair-clinic-medical-2589771/",
+   "user": "StockSnap"
+  },
+  {
+   "id": 3528684,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/dentist-medicine-scientist-doctor-3528684/",
+   "user": "ExplorerBob"
+  },
+  {
+   "id": 2458202,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/medical-dental-furniture-2458202/",
+   "user": "fmengi20"
+  },
+  {
+   "id": 682373,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/dentist-instruments-medicine-682373/",
+   "user": "rhein28"
+  },
+  {
+   "id": 2584260,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/chair-dentist-dental-clinic-teeth-2584260/",
+   "user": "StockSnap"
+  },
+  {
+   "id": 2530983,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/dentist-dental-office-dentistry-2530983/",
+   "user": "drshohmelian"
+  },
+  {
+   "id": 2589770,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/chair-dentist-dental-clinic-teeth-2589770/",
+   "user": "StockSnap"
+  },
+  {
+   "id": 2450751,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/dental-clinic-orthodontics-teeth-2450751/",
+   "user": "Rubenjob"
+  }
+ ],
  "dessert": [
   {
    "id": 3060458,
@@ -491,6 +687,50 @@
    "license": "Pixabay Content License",
    "page": "https://pixabay.com/photos/desserts-pastries-shop-pastry-shop-1868181/",
    "user": "Pexels"
+  }
+ ],
+ "detailing": [
+  {
+   "id": 1837331,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/cleaning-steam-smoke-pressure-1837331/",
+   "user": "DariuszSankowski"
+  },
+  {
+   "id": 1837333,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/cleaning-steam-smoke-pressure-1837333/",
+   "user": "DariuszSankowski"
+  },
+  {
+   "id": 1837328,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/cleaning-steam-smoke-pressure-1837328/",
+   "user": "DariuszSankowski"
+  },
+  {
+   "id": 1837335,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/garage-car-wash-car-smoke-steam-1837335/",
+   "user": "DariuszSankowski"
+  },
+  {
+   "id": 4993980,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/car-care-cleaning-automobile-4993980/",
+   "user": "webandi"
+  },
+  {
+   "id": 3789848,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/microfiber-towel-cloth-red-car-3789848/",
+   "user": "ninofficialphotography"
+  },
+  {
+   "id": 3669566,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/automobile-detailing-rim-bmw-3669566/",
+   "user": "CleanCover11"
   }
  ],
  "dining": [
@@ -593,6 +833,56 @@
    "user": "jarmoluk"
   }
  ],
+ "engine": [
+  {
+   "id": 2157354,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/tuning-engine-block-tuned-engine-2157354/",
+   "user": "andreas160578"
+  },
+  {
+   "id": 2138981,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/engine-engine-block-metal-machine-2138981/",
+   "user": "andreas160578"
+  },
+  {
+   "id": 926308,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/jumper-cables-battery-engine-car-926308/",
+   "user": "StockSnap"
+  },
+  {
+   "id": 3964367,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/oil-engine-changing-the-oil-3964367/",
+   "user": "Skica911"
+  },
+  {
+   "id": 231213,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/car-engine-prius-c-motor-vehicle-231213/",
+   "user": "Photoman"
+  },
+  {
+   "id": 1738366,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/car-engine-motor-engine-vehicle-1738366/",
+   "user": "paulbr75"
+  },
+  {
+   "id": 2828878,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/motor-cars-speed-automotive-2828878/",
+   "user": "k_jpg"
+  },
+  {
+   "id": 2595269,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/motor-metal-vehicle-machine-part-2595269/",
+   "user": "Devolk"
+  }
+ ],
  "faucet": [
   {
    "id": 791172,
@@ -693,6 +983,56 @@
    "user": "user32212"
   }
  ],
+ "florist": [
+  {
+   "id": 878822,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/flower-flower-collection-bouquet-878822/",
+   "user": "Richgold"
+  },
+  {
+   "id": 966459,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/flowershop-flower-shop-spring-966459/",
+   "user": "wimkantona"
+  },
+  {
+   "id": 1384623,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/flowers-flower-shop-garden-1384623/",
+   "user": "tonyfx"
+  },
+  {
+   "id": 6763936,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/flower-shop-market-flowers-bloom-6763936/",
+   "user": "wal_172619"
+  },
+  {
+   "id": 3390276,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/flower-cut-flowers-bunch-of-flowers-3390276/",
+   "user": "652234"
+  },
+  {
+   "id": 2588972,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/flower-bouquet-petal-bloom-garden-2588972/",
+   "user": "StockSnap"
+  },
+  {
+   "id": 7440159,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/flowers-market-amsterdam-tulips-7440159/",
+   "user": "OrnaW"
+  },
+  {
+   "id": 5455733,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/roses-flowers-arrangement-5455733/",
+   "user": "fietzfotos"
+  }
+ ],
  "food": [
   {
    "id": 9450866,
@@ -741,6 +1081,88 @@
    "license": "Pixabay Content License",
    "page": "https://pixabay.com/photos/stir-fried-morning-glory-red-3381058/",
    "user": "minipukkik"
+  }
+ ],
+ "gifts": [
+  {
+   "id": 1867323,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/arts-and-crafts-bows-ribbons-gift-1867323/",
+   "user": "Pexels"
+  },
+  {
+   "id": 1420830,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/gift-present-wood-package-gift-box-1420830/",
+   "user": "image4you"
+  },
+  {
+   "id": 553149,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/pink-gifts-boxes-presents-553149/",
+   "user": "blickpixel"
+  },
+  {
+   "id": 548290,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/gift-parcel-surprise-ribbon-548290/",
+   "user": "blickpixel"
+  },
+  {
+   "id": 4663231,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/gift-christmas-birthday-4663231/",
+   "user": "Bellahu123"
+  }
+ ],
+ "gym": [
+  {
+   "id": 595529,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/physiotherapy-weight-training-595529/",
+   "user": "stevepb"
+  },
+  {
+   "id": 2465478,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/dumbbells-shoes-sneakers-2465478/",
+   "user": "stevepb"
+  },
+  {
+   "id": 1966702,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/dumbbell-sports-weights-1966702/",
+   "user": "Jonas_Fehre"
+  },
+  {
+   "id": 1244925,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/sport-exercises-fitness-center-1244925/",
+   "user": "Arcaion"
+  },
+  {
+   "id": 1882721,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/fitness-weight-dumbbell-gym-1882721/",
+   "user": "LouisBauer"
+  },
+  {
+   "id": 1235019,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/sport-exercises-fitness-center-1235019/",
+   "user": "Arcaion"
+  },
+  {
+   "id": 3399107,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/dumbbells-weight-training-training-3399107/",
+   "user": "anncapictures"
+  },
+  {
+   "id": 5364404,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/gym-fitness-fit-exercise-training-5364404/",
+   "user": "afra32"
   }
  ],
  "hair": [
@@ -1141,6 +1563,38 @@
    "license": "Pixabay Content License",
    "page": "https://pixabay.com/photos/furniture-design-interior-room-6778194/",
    "user": "23555986"
+  }
+ ],
+ "martial": [
+  {
+   "id": 1665606,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/karate-martial-arts-sport-belt-1665606/",
+   "user": "stevepb"
+  },
+  {
+   "id": 1665747,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/karate-uniform-athletes-sitting-1665747/",
+   "user": "stevepb"
+  },
+  {
+   "id": 2121640,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/judo-hands-kimono-2121640/",
+   "user": "Bizzari"
+  },
+  {
+   "id": 894190,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/black-belt-karate-traditional-894190/",
+   "user": "patrickbrassard0"
+  },
+  {
+   "id": 362959,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/aikido-martial-arts-self-defense-362959/",
+   "user": "abelleee"
   }
  ],
  "nails": [
@@ -1635,6 +2089,188 @@
    "license": "Pixabay Content License",
    "page": "https://pixabay.com/photos/tacos-beef-corn-tortillas-lime-7759107/",
    "user": "JaimeAP"
+  }
+ ],
+ "therapy": [
+  {
+   "id": 2661057,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/health-treatment-physical-therapy-2661057/",
+   "user": "garten-gg"
+  },
+  {
+   "id": 1327811,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/hands-massage-treatment-fingers-1327811/",
+   "user": "andreas160578"
+  },
+  {
+   "id": 2133272,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/hand-massage-treatment-finger-keep-2133272/",
+   "user": "andreas160578"
+  },
+  {
+   "id": 2768834,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/knee-taping-massage-shoulder-human-2768834/",
+   "user": "whitesession"
+  },
+  {
+   "id": 684716,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/relaxation-massage-recreation-684716/",
+   "user": "carjens"
+  },
+  {
+   "id": 3795693,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/massage-backmassage-3795693/",
+   "user": "anna3416"
+  },
+  {
+   "id": 2465478,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/dumbbells-shoes-sneakers-2465478/",
+   "user": "stevepb"
+  }
+ ],
+ "tires": [
+  {
+   "id": 5570248,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/vehicle-car-auto-wheel-tire-5570248/",
+   "user": "jarmoluk"
+  },
+  {
+   "id": 8038240,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/benz-mercedes-car-automobile-ride-8038240/",
+   "user": "NateShot"
+  },
+  {
+   "id": 254714,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/wheel-rim-rim-of-wheel-wheel-tire-254714/",
+   "user": "AndyG"
+  },
+  {
+   "id": 4048220,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/car-benz-mercedes-rim-tyre-black-4048220/",
+   "user": "tianya1223"
+  },
+  {
+   "id": 8607713,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/car-tesla-model-3-electric-car-8607713/",
+   "user": "JACLOU-DL"
+  },
+  {
+   "id": 932455,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/car-road-tire-asphalt-vehicle-932455/",
+   "user": "tookapic"
+  },
+  {
+   "id": 1868894,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/pile-tires-rubber-stacked-used-1868894/",
+   "user": "Pexels"
+  },
+  {
+   "id": 1749597,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/tire-automobile-workshop-1749597/",
+   "user": "geraldoswald62"
+  }
+ ],
+ "wellness": [
+  {
+   "id": 10612127,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/doctor-stethoscope-healthcare-10612127/",
+   "user": "erwinbosman"
+  },
+  {
+   "id": 6497490,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/stethoscope-doctor-nurse-hospital-6497490/",
+   "user": "orzalaga"
+  },
+  {
+   "id": 10599553,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/nurse-female-doctor-stethoscope-10599553/",
+   "user": "erwinbosman"
+  },
+  {
+   "id": 10315393,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/doctor-stethoscope-health-10315393/",
+   "user": "call_my_doctor"
+  },
+  {
+   "id": 3420535,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/apple-health-healthy-3420535/",
+   "user": "fernandozhiminaicela"
+  },
+  {
+   "id": 3420536,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/apple-health-healthy-3420536/",
+   "user": "fernandozhiminaicela"
+  }
+ ],
+ "yoga": [
+  {
+   "id": 2959213,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/woman-yoga-fitness-stretching-pose-2959213/",
+   "user": "AndiP"
+  },
+  {
+   "id": 2959226,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/yoga-asana-pose-hatha-woman-girl-2959226/",
+   "user": "AndiP"
+  },
+  {
+   "id": 940359,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/yoga-yoga-mat-green-940359/",
+   "user": "pixelcreatures"
+  },
+  {
+   "id": 698114,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/yoga-mat-lifestyle-balance-manduka-698114/",
+   "user": "Jenma"
+  },
+  {
+   "id": 1971545,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/yoga-relaxation-meditation-relaxed-1971545/",
+   "user": "anja828"
+  },
+  {
+   "id": 4650150,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/yoga-yoga-mats-multicoloured-4650150/",
+   "user": "Peggy_Marco"
+  },
+  {
+   "id": 1743203,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/yoga-mat-mats-colors-yoga-wall-1743203/",
+   "user": "Ben_Kerckx"
+  },
+  {
+   "id": 2959214,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/yoga-childs-pose-asana-2959214/",
+   "user": "AndiP"
   }
  ]
 }

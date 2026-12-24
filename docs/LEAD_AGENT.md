@@ -74,7 +74,7 @@ Use exactly one of these keys in the `trade` field. The current list is always i
 | `fitness` | Gyms, yoga, martial arts studios |
 | `retail` | Local shops and boutiques |
 
-A lead for any other trade comes back as `unsupported`.
+A lead for any other trade comes back as `unsupported`. When a template is added later, the factory rebuilds it automatically.
 
 ## 3. Writing a lead
 

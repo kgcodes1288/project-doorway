@@ -153,6 +153,7 @@ Rules:
 - Use only facts present in the data. Never invent years in business, licenses, insurance, awards, certifications, prices, guarantees, staff names, or claims like "24/7" or "emergency service" unless the data says so.
 - Never guess neighborhoods, landmarks or areas from the address or zip code. Use only the city, street and service area given.
 - Never assume a reviewer's gender. Say "one client" or use their first name.
+- For health businesses, never make medical claims or promise results ("cure", "pain free", "guaranteed"). Describe services plainly.
 - No superlatives you cannot back up ("best", "#1", "top rated" unless the rating data supports it).
 - Warm, plain, confident English a busy owner would be happy with. Short sentences. Second person ("you") for customers.
 - Never use em dashes or en dashes. Use commas or periods.
@@ -162,6 +163,7 @@ Rules:
 - review_indices: up to 3 indices of the most useful reviews from the data, best first. Empty if there are none.
 - cta: short call-to-action button text that involves calling.
 - palette: pick the color palette name that best fits the business.
+- Never mention or name other businesses.
 - Photos: pick photo categories from the list in "photo_categories". hero_photo is the main banner and should match what the business does most. about_photo should be a different category when one fits. Each service gets the category that best matches it, or "none" if nothing fits. Prefer variety, but never pick a category that does not fit the service.
 - hours: leave out, unless revision notes ask to change opening hours. Then give all seven days with keys mon..sun and values like "08:00-17:00" or "closed".
 - If revision notes and previous content are given, start from the previous content and apply the notes. Keep everything else the same."""
@@ -424,7 +426,9 @@ def main():
     for lead_id, (raw, sha) in leads.items():
         st = state.get(lead_id, {})
         if st.get("sha") == sha:
-            continue
+            # An unsupported lead gets another try once its trade has a template.
+            if st.get("status") != "unsupported" or trades.get(st.get("trade"), {}).get("status") != "ready":
+                continue
         prev_result = load_json(LEADS_REPO / "results" / f"{lead_id}.json", {})
         revision = max(st.get("revision", 0), prev_result.get("revision", 0))
         try:
@@ -449,7 +453,9 @@ def main():
         trade = trades.get(lead["trade"])
         if not trade or trade.get("status") != "ready":
             write_result(lead_id, "unsupported", max(revision, 1), f"no template for trade '{lead['trade']}' yet")
-            state[lead_id] = {**st, "sha": sha, "status": "unsupported"}; changed = True
+            if st.get("status") != "unsupported":
+                notify("Doorway: new trade needed", f"{lead_id} is a '{lead['trade']}' business. Add a template and it builds automatically.")
+            state[lead_id] = {**st, "sha": sha, "status": "unsupported", "trade": lead["trade"]}; changed = True
             continue
         pending.append((lead_id, lead, trade, sha, st, revision))
 
