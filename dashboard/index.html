@@ -131,12 +131,22 @@ const LABEL = {built: "Built", queued: "Queued", invalid: "Invalid", unsupported
 
 let D, sortKey = "activity", sortDir = -1;
 
-fetch("data.json", {cache: "no-store"}).then((r) => r.json()).then((d) => { D = d; render(); });
+function load() {
+  return fetch("data.json", {cache: "no-store"}).then((r) => r.json()).then((d) => {
+    if (D && d.generated_at === D.generated_at) return;
+    D = d; render();
+  }).catch(() => {});
+}
+load();
+// Data is rebuilt on the server every 5 minutes; check for it every minute while the page is open.
+setInterval(() => { if (!document.hidden) load(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => D && drawChart(D.daily), 150); });
 
 function render() {
   const t = D.totals;
   $("updated").textContent = "Updated " + fmtDT(D.generated_at) + " PT";
-  if (!D.analytics_ok) $("warn").style.display = "block";
+  $("warn").style.display = D.analytics_ok ? "none" : "block";
 
   const tiles = [
     ["Leads from Grok", t.leads, ""],
@@ -162,10 +172,10 @@ function render() {
   $("issues").innerHTML = issues.length ? issues.map((k) => `<span class="pill ${k}">${LABEL[k]}: ${sc[k]}</span>`).join("") : "";
 
   drawChart(D.daily);
-  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => drawChart(D.daily), 150); });
 
-  const statuses = [...new Set(D.leads.map((l) => l.status))];
+  const statuses = [...new Set(D.leads.map((l) => l.status))], keep = $("statusFilter").value;
   $("statusFilter").innerHTML = `<option value="">All statuses</option>` + statuses.map((s) => `<option value="${s}">${LABEL[s] || s}</option>`).join("");
+  if (statuses.includes(keep)) $("statusFilter").value = keep;
   $("q").oninput = drawTable; $("statusFilter").onchange = drawTable;
   drawTable();
 
