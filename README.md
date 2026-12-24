@@ -28,13 +28,14 @@ To ask for changes, the lead agent adds `revision_notes` to the lead file and pu
 
 Supported trades are listed in [`templates.json`](templates.json). Leads for other trades come back with status `unsupported`.
 
-See [`examples/`](examples/) for a sample lead and result.
+See [`examples/`](examples/) for a sample lead and result, and [`docs/LEAD_AGENT.md`](docs/LEAD_AGENT.md) for the full lead agent guide.
 
 ## Repo layout
 
 ```
 schema/          JSON schemas for the hand-off files
 examples/        a sample lead and result
+docs/            guides, starting with the lead agent guide
 templates.json   supported trades
 templates/       one site template per trade (coming)
 factory/         build, QA and deploy scripts (coming)
