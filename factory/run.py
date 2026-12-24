@@ -112,20 +112,22 @@ def git_push(message):
 
 # ---------- content ----------
 
-def content_schema(palettes):
+def content_schema(palettes, photo_cats):
+    photo = {"enum": sorted(photo_cats)}
     s = lambda n: {"type": "string", "maxLength": n}
     return {
         "type": "object",
         "additionalProperties": False,
         "required": ["headline", "subheadline", "about", "services", "highlights", "cta",
-                     "closing_heading", "closing_text", "palette", "meta_description", "review_indices"],
+                     "closing_heading", "closing_text", "palette", "meta_description", "review_indices",
+                     "hero_photo", "about_photo"],
         "properties": {
             "headline": s(70),
             "subheadline": s(170),
             "about": s(700),
             "services": {"type": "array", "maxItems": 8, "items": {
                 "type": "object", "additionalProperties": False, "required": ["name", "description"],
-                "properties": {"name": s(40), "description": s(140)}}},
+                "properties": {"name": s(40), "description": s(140), "photo": {"enum": sorted(photo_cats) + ["none"]}}}},
             "highlights": {"type": "array", "minItems": 3, "maxItems": 3, "items": {
                 "type": "object", "additionalProperties": False, "required": ["title", "text"],
                 "properties": {"title": s(32), "text": s(100)}}},
@@ -133,6 +135,8 @@ def content_schema(palettes):
             "closing_heading": s(60),
             "closing_text": s(160),
             "palette": {"enum": sorted(palettes)},
+            "hero_photo": photo,
+            "about_photo": photo,
             "meta_description": s(160),
             "review_indices": {"type": "array", "maxItems": 3, "items": {"type": "integer", "minimum": 0}},
             "hours": {"type": "object", "description": "Only when revision notes change opening hours.",
@@ -158,6 +162,7 @@ Rules:
 - review_indices: up to 3 indices of the most useful reviews from the data, best first. Empty if there are none.
 - cta: short call-to-action button text that involves calling.
 - palette: pick the color palette name that best fits the business.
+- Photos: pick photo categories from the list in "photo_categories". hero_photo is the main banner and should match what the business does most. about_photo should be a different category when one fits. Each service gets the category that best matches it, or "none" if nothing fits. Prefer variety, but never pick a category that does not fit the service.
 - hours: leave out, unless revision notes ask to change opening hours. Then give all seven days with keys mon..sun and values like "08:00-17:00" or "closed".
 - If revision notes and previous content are given, start from the previous content and apply the notes. Keep everything else the same."""
 
@@ -171,7 +176,9 @@ def generate_content(lead, trade, notes=None, previous=None, qa_feedback=None):
         payload["previous_content"] = previous
     if qa_feedback:
         payload["fix_these_problems"] = qa_feedback
-    schema = content_schema(trade["palettes"])
+    cats = photo_categories(lead["trade"])
+    payload["photo_categories"] = {c: CATEGORY_LABELS[c] for c in cats}
+    schema = content_schema(trade["palettes"], cats)
     cmd = ["claude", "-p", "--model", CLAUDE_MODEL, "--tools", "", "--strict-mcp-config",
            "--setting-sources", "", "--no-session-persistence", "--output-format", "json",
            "--system-prompt", SYSTEM_PROMPT, "--json-schema", json.dumps(schema)]
@@ -198,6 +205,41 @@ def clean(obj):
         return {k: clean(v) for k, v in obj.items()}
     return obj
 
+
+
+# ---------- photos ----------
+
+IMAGES = load_json(PROJECT / "factory/images.json", {})
+sys.path.insert(0, str(PROJECT / "factory"))
+from images import CATEGORIES as _CATS  # noqa: E402
+CATEGORY_LABELS = {c: v[2] for c, v in _CATS.items()}
+
+
+def photo_categories(trade):
+    return [c for c, v in _CATS.items() if trade in v[0] and IMAGES.get(c)]
+
+
+def pick_photos(lead_id, content):
+    """Choose concrete photos for each slot. Stable per lead, no repeats on a page."""
+    used = set()
+
+    def choose(cat, slot):
+        pool = [e["id"] for e in IMAGES.get(cat, [])]
+        if not pool:
+            return None
+        start = int(hashlib.sha256(f"{lead_id}|{slot}".encode()).hexdigest(), 16) % len(pool)
+        for k in range(len(pool)):
+            pid = pool[(start + k) % len(pool)]
+            if (cat, pid) not in used:
+                used.add((cat, pid))
+                return {"lg": f"../../_img/{cat}/{pid}-1600.webp", "sm": f"../../_img/{cat}/{pid}-800.webp"}
+        return None
+
+    out = {"hero": choose(content["hero_photo"], "hero"), "about": choose(content["about_photo"], "about"), "services": []}
+    for i, svc in enumerate(content["services"]):
+        cat = svc.get("photo", "none")
+        out["services"].append(choose(cat, f"svc{i}") if cat != "none" else None)
+    return out
 
 # ---------- render ----------
 
@@ -240,7 +282,12 @@ def render(lead, trade, content):
     stars = (lead.get("rating") or {}).get("stars") or 0
     hours = fmt_hours(content.get("hours") or lead.get("hours"))
     weekdays = [r for r in hours if r[0] in ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")]
-    summary = f"Weekdays {weekdays[0][1]}" if len(weekdays) == 5 and len({r[1] for r in weekdays}) == 1 else None
+    if len(hours) == 7 and len({r[1] for r in hours}) == 1:
+        summary = "Open 24 hours, every day" if hours[0][1] == "Open 24 hours" else f"Every day {hours[0][1]}"
+    elif len(weekdays) == 5 and len({r[1] for r in weekdays}) == 1:
+        summary = f"Weekdays {weekdays[0][1]}"
+    else:
+        summary = None
     jsonld = {
         "@context": "https://schema.org", "@type": trade["schema_type"], "name": lead["business_name"],
         "telephone": lead["phone"],
@@ -255,7 +302,7 @@ def render(lead, trade, content):
         tel=tel, directions_url=directions, reviews=reviews,
         hours=hours, today_hours=summary,
         map_embed_url="https://www.google.com/maps?output=embed&q=" + urllib.parse.quote(full_address),
-        stars_text="★" * int(round(stars)), jsonld=jsonld, year=now().year,
+        stars_text="★" * int(round(stars)), jsonld=jsonld, year=now().year, photos=pick_photos(lead["lead_id"], content),
     )
 
 
@@ -265,6 +312,10 @@ def qa(site_dir, lead, content):
     """Return (problems, ok). Takes screenshots into site_dir/_doorway."""
     from playwright.sync_api import sync_playwright
     problems = []
+    html = (site_dir / "index.html").read_text()
+    for ref in sorted(set(re.findall(r"\.\./\.\./_img/[\w./-]+\.webp", html))):
+        if not (site_dir / ref).resolve().exists():
+            problems.append(f"missing photo {ref}")
     shots = site_dir / "_doorway"
     shots.mkdir(exist_ok=True)
     url = (site_dir / "index.html").as_uri()
@@ -276,6 +327,7 @@ def qa(site_dir, lead, content):
                 pg = b.new_page(viewport=vp, device_scale_factor=scale)
                 pg.route("**/*", lambda r: r.abort() if r.request.url.startswith("http") else r.continue_())
                 pg.goto(url, wait_until="load")
+                pg.evaluate("Promise.all([...document.images].map(i => { i.loading = 'eager'; return i.decode().catch(() => {}); }))")
                 text = pg.inner_text("body")
                 if name == "mobile":
                     overflow = pg.evaluate("document.documentElement.scrollWidth - window.innerWidth")
@@ -410,7 +462,7 @@ def main():
         previous = load_json(CONTENT_DIR / f"{lead_id}.json", None) if notes else None
         new_revision = revision + 1 if is_rebuild else max(revision, 1)
         site_dir = SITES / lead_id
-        staging = SITES.parent / f".staging-{lead_id}"
+        staging = SITES / f".staging-{lead_id}"
         try:
             content, problems = None, []
             for attempt in range(2):
@@ -480,7 +532,38 @@ def main():
         git_push(f"results: {n} built" + (f", {len(expired)} expired" if expired else ""))
 
 
+def rerender():
+    """Apply template changes to every live site from cached content, without new copy. Run with --rerender."""
+    trades = load_json(PROJECT / "templates.json", {})["trades"]
+    state = load_json(STATE_FILE, {})
+    done = []
+    for lead_id, st in state.items():
+        content = load_json(CONTENT_DIR / f"{lead_id}.json", None)
+        lead = load_json(LEADS_REPO / "leads" / f"{lead_id}.json", None)
+        if st.get("status") != "built" or not content or not lead or not (SITES / lead_id).exists():
+            continue
+        trade = trades[lead["trade"]]
+        staging = SITES / f".staging-{lead_id}"
+        shutil.rmtree(staging, ignore_errors=True)
+        staging.mkdir(parents=True)
+        (staging / "index.html").write_text(render(lead, trade, content))
+        problems = qa(staging, lead, content)
+        if problems:
+            log(f"{lead_id}: rerender QA failed, keeping the old site: {problems}")
+            shutil.rmtree(staging, ignore_errors=True)
+            continue
+        shutil.rmtree(SITES / lead_id)
+        staging.rename(SITES / lead_id)
+        done.append(lead_id)
+    if done:
+        deploy()
+    log(f"rerendered {len(done)} sites: {', '.join(done)}")
+
+
 if __name__ == "__main__":
+    if "--rerender" in sys.argv:
+        rerender()
+        sys.exit(0)
     try:
         main()
     except Exception as e:

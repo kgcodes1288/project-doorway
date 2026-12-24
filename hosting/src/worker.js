@@ -21,6 +21,15 @@ export default {
       return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
     }
 
+    // Shared photo library, same files for every site.
+    if (url.pathname.startsWith("/_img/")) {
+      const img = await env.ASSETS.fetch(new Request(new URL(url.pathname, url.origin), request));
+      if (img.status !== 200) return notFound(env, url);
+      const out = withNoindex(img);
+      out.headers.set("Cache-Control", "public, max-age=31536000, immutable");
+      return out;
+    }
+
     let prefix;
     let slug = null;
     if (host === ROOT_DOMAIN || host === `www.${ROOT_DOMAIN}`) {

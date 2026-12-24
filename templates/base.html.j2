@@ -22,7 +22,12 @@
   .btn-accent { background: var(--accent); color: #111827; }
   .btn-ghost { border: 2px solid rgba(255,255,255,.7); color: #fff; }
   .btn-sm { padding: 8px 14px; font-size: .95rem; }
-  .hero { background: var(--primary); color: #fff; padding: 72px 0 64px; }
+  .hero { position: relative; overflow: hidden; background: var(--primary); color: #fff; padding: 80px 0 72px; }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 94%, #000) 0%, color-mix(in srgb, var(--primary) 82%, transparent) 55%, color-mix(in srgb, var(--primary) 45%, transparent) 100%); }
+  @media (max-width: 899px) { .hero-shade { background: color-mix(in srgb, var(--primary) 80%, #000); opacity: .84; } }
+  .hero > .wrap { position: relative; }
+  .hero h1, .hero-copy > p { text-shadow: 0 1px 12px rgba(0,0,0,.25); }
   .hero-grid { display: grid; gap: 32px; align-items: center; }
   @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.4fr 1fr; } }
   .contact-card { display: none; background: #fff; color: var(--ink); border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
@@ -44,9 +49,15 @@
   .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
   .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
   .card p { margin: 0; color: var(--muted); }
+  .card.has-photo { padding: 0; overflow: hidden; }
+  .card.has-photo .photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--tint); }
+  .card.has-photo .body { padding: 18px 20px 20px; }
   .hl { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .hl .card { border-top: 4px solid var(--accent); }
   .about p { max-width: 65ch; font-size: 1.08rem; margin: 0; }
+  .about-grid { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 860px) { .about-grid { grid-template-columns: 1.1fr 1fr; } }
+  .about-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,.12); background: var(--tint); }
   blockquote { margin: 0; }
   blockquote p { color: var(--ink); font-size: 1.02rem; margin: 0 0 12px; }
   blockquote footer { color: var(--muted); font-size: .95rem; }
@@ -74,8 +85,9 @@
 
 <main>
 <section class="hero">
+  {% if photos.hero %}<img class="hero-bg" src="{{ photos.hero.lg }}" srcset="{{ photos.hero.sm }} 800w, {{ photos.hero.lg }} 1600w" sizes="100vw" alt="" fetchpriority="high"><div class="hero-shade"></div>{% endif %}
   <div class="wrap hero-grid">
-   <div>
+   <div class="hero-copy">
     <h1>{{ c.headline }}</h1>
     <p>{{ c.subheadline }}</p>
     <div class="actions">
@@ -111,8 +123,9 @@
   <div class="wrap">
     <h2>{{ trade.services_heading }}</h2>
     <div class="grid">
-      {% for s in c.services %}
-      <div class="card"><h3>{{ s.name }}</h3><p>{{ s.description }}</p></div>
+      {% for s in c.services %}{% set ph = photos.services[loop.index0] %}
+      {% if ph %}<div class="card has-photo"><img class="photo" src="{{ ph.sm }}" alt="" loading="lazy" width="800" height="500"><div class="body"><h3>{{ s.name }}</h3><p>{{ s.description }}</p></div></div>
+      {% else %}<div class="card"><h3>{{ s.name }}</h3><p>{{ s.description }}</p></div>{% endif %}
       {% endfor %}
     </div>
   </div>
@@ -120,9 +133,12 @@
 {% endif %}
 
 <section class="about" id="about">
-  <div class="wrap">
-    <h2>About {{ lead.business_name }}</h2>
-    <p>{{ c.about }}</p>
+  <div class="wrap about-grid">
+    <div>
+      <h2>About {{ lead.business_name }}</h2>
+      <p>{{ c.about }}</p>
+    </div>
+    {% if photos.about %}<img class="about-photo" src="{{ photos.about.sm }}" srcset="{{ photos.about.sm }} 800w, {{ photos.about.lg }} 1600w" sizes="(min-width: 860px) 45vw, 100vw" alt="" loading="lazy">{% endif %}
   </div>
 </section>
 
