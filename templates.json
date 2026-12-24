@@ -1,8 +1,41 @@
 {
   "trades": {
-    "home_services": { "label": "Plumbing, electrical, HVAC, handyman, cleaning", "status": "planned" },
-    "restaurant": { "label": "Restaurants, cafes, bakeries, food trucks", "status": "planned" },
-    "salon": { "label": "Hair, nails, barbers, spas", "status": "planned" },
+    "home_services": {
+      "label": "Plumbing, electrical, HVAC, handyman, cleaning",
+      "status": "ready",
+      "schema_type": "HomeAndConstructionBusiness",
+      "services_heading": "Services",
+      "default_cta": "Call for a quote",
+      "palettes": {
+        "navy": { "primary": "#0f4c81", "accent": "#f59e0b", "tint": "#eef4fa" },
+        "forest": { "primary": "#14532d", "accent": "#f97316", "tint": "#eef7f0" },
+        "slate": { "primary": "#1e293b", "accent": "#38bdf8", "tint": "#f1f5f9" }
+      }
+    },
+    "restaurant": {
+      "label": "Restaurants, cafes, bakeries, food trucks",
+      "status": "ready",
+      "schema_type": "Restaurant",
+      "services_heading": "On the menu",
+      "default_cta": "Call to order",
+      "palettes": {
+        "tomato": { "primary": "#9a3412", "accent": "#fbbf24", "tint": "#fdf4ee" },
+        "olive": { "primary": "#3f6212", "accent": "#facc15", "tint": "#f6f8ee" },
+        "wine": { "primary": "#7f1d1d", "accent": "#fcd34d", "tint": "#fbf1f1" }
+      }
+    },
+    "salon": {
+      "label": "Hair, nails, barbers, spas",
+      "status": "ready",
+      "schema_type": "BeautySalon",
+      "services_heading": "Services",
+      "default_cta": "Call to book",
+      "palettes": {
+        "blush": { "primary": "#9d174d", "accent": "#f9a8d4", "tint": "#fdf2f7" },
+        "sage": { "primary": "#3f5f4a", "accent": "#d6c3a8", "tint": "#f3f6f3" },
+        "plum": { "primary": "#581c87", "accent": "#f0abfc", "tint": "#f7f1fb" }
+      }
+    },
     "auto": { "label": "Auto repair, tires, detailing", "status": "planned" },
     "health": { "label": "Dental, chiropractic, physio, clinics", "status": "planned" },
     "fitness": { "label": "Gyms, yoga, martial arts studios", "status": "planned" },

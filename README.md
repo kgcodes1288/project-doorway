@@ -38,10 +38,10 @@ examples/        a sample lead and result
 docs/            guides, starting with the lead agent guide
 hosting/         Cloudflare Worker that serves the previews
 templates.json   supported trades
-templates/       one site template per trade (coming)
-factory/         build, QA and deploy scripts (coming)
+templates/       page template shared by all trades (trade settings in templates.json)
+factory/         build, QA and deploy script plus its systemd timer
 ```
 
 ## Status
 
-Early setup. Schemas and docs are in place; templates and the factory are next.
+Live. The factory runs on a home server every 2 minutes: it builds new leads with Claude Code, checks each site in a headless browser, deploys it to `<lead_id>.doorwaysite.com`, and pushes the result. Templates ready: home services, restaurant, salon.

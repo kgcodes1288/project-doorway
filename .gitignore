@@ -7,3 +7,5 @@ dist/
 leads/
 results/
 outcomes/
+hosting/public/sites/
+hosting/public/.staging-*/

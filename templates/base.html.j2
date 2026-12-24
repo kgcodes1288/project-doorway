@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ lead.business_name }} | {{ lead.address.city }}, {{ lead.address.region }}</title>
+<meta name="description" content="{{ c.meta_description }}">
+<script type="application/ld+json">{{ jsonld | tojson }}</script>
+<style>
+  :root { --primary: {{ pal.primary }}; --accent: {{ pal.accent }}; --tint: {{ pal.tint }}; --ink: #1f2937; --muted: #4b5563; --line: #e5e7eb; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: #fff; }
+  a { color: var(--primary); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  .top { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+  .brand { font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-accent { background: var(--accent); color: #111827; }
+  .btn-ghost { border: 2px solid rgba(255,255,255,.7); color: #fff; }
+  .btn-sm { padding: 8px 14px; font-size: .95rem; }
+  .hero { background: var(--primary); color: #fff; padding: 72px 0 64px; }
+  .hero-grid { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.4fr 1fr; } }
+  .contact-card { display: none; background: #fff; color: var(--ink); border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  @media (min-width: 900px) { .contact-card { display: block; } }
+  .contact-card h3 { margin: 0 0 12px; font-size: 1.15rem; }
+  .contact-card p { margin: 0 0 10px; color: var(--muted); font-size: 1rem; }
+  .contact-card .phone { font-size: 1.35rem; font-weight: 700; color: var(--primary); text-decoration: none; }
+  .long { display: none; }
+  @media (min-width: 600px) { .long { display: inline; } }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15; margin: 0 0 16px; max-width: 18ch; }
+  .hero p { font-size: 1.15rem; margin: 0 0 28px; max-width: 46ch; opacity: .95; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .rating { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; font-size: .95rem; opacity: .95; }
+  .stars { color: var(--accent); letter-spacing: 2px; }
+  section { padding: 64px 0; }
+  section.alt { background: var(--tint); }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 24px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .card p { margin: 0; color: var(--muted); }
+  .hl { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .hl .card { border-top: 4px solid var(--accent); }
+  .about p { max-width: 65ch; font-size: 1.08rem; margin: 0; }
+  blockquote { margin: 0; }
+  blockquote p { color: var(--ink); font-size: 1.02rem; margin: 0 0 12px; }
+  blockquote footer { color: var(--muted); font-size: .95rem; }
+  .visit { display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .visit { grid-template-columns: 1fr 1.2fr; } }
+  table.hours { border-collapse: collapse; width: 100%; max-width: 380px; }
+  table.hours td { padding: 6px 0; border-bottom: 1px solid var(--line); }
+  table.hours td:last-child { text-align: right; }
+  .map { width: 100%; min-height: 300px; border: 0; border-radius: 14px; background: var(--tint); }
+  .cta { background: var(--primary); color: #fff; text-align: center; }
+  .cta h2 { margin-bottom: 12px; }
+  .cta p { margin: 0 0 24px; opacity: .95; }
+  footer.site { padding: 28px 0; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line); }
+  footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">{{ lead.business_name }}</a>
+    <a class="btn btn-primary btn-sm" href="tel:{{ tel }}">Call<span class="long">{{ lead.phone }}</span></a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+   <div>
+    <h1>{{ c.headline }}</h1>
+    <p>{{ c.subheadline }}</p>
+    <div class="actions">
+      <a class="btn btn-accent" href="tel:{{ tel }}">{{ c.cta }}</a>
+      <a class="btn btn-ghost" href="{{ directions_url }}" target="_blank" rel="noopener">Get directions</a>
+    </div>
+    {% if lead.rating and lead.rating.stars and lead.rating.count %}
+    <div class="rating"><span class="stars" aria-hidden="true">{{ stars_text }}</span><span>{{ "%.1f" | format(lead.rating.stars) }} from {{ lead.rating.count }} Google reviews</span></div>
+    {% endif %}
+   </div>
+   <aside class="contact-card">
+     <h3>Call or visit</h3>
+     <p><a class="phone" href="tel:{{ tel }}">{{ lead.phone }}</a></p>
+     <p>{{ lead.address.street }}<br>{{ lead.address.city }}, {{ lead.address.region }} {{ lead.address.postal_code }}</p>
+     {% if today_hours %}<p>{{ today_hours }}</p>{% endif %}
+     {% if lead.service_area %}<p>Serving {{ lead.service_area | join(", ") }}</p>{% endif %}
+   </aside>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="hl">
+      {% for h in c.highlights %}
+      <div class="card"><h3>{{ h.title }}</h3><p>{{ h.text }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if c.services %}
+<section class="alt" id="services">
+  <div class="wrap">
+    <h2>{{ trade.services_heading }}</h2>
+    <div class="grid">
+      {% for s in c.services %}
+      <div class="card"><h3>{{ s.name }}</h3><p>{{ s.description }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="about" id="about">
+  <div class="wrap">
+    <h2>About {{ lead.business_name }}</h2>
+    <p>{{ c.about }}</p>
+  </div>
+</section>
+
+{% if reviews %}
+<section class="alt" id="reviews">
+  <div class="wrap">
+    <h2>What customers say</h2>
+    <div class="grid">
+      {% for r in reviews %}
+      <blockquote class="card">
+        <p>"{{ r.text }}"</p>
+        <footer>{% if r.stars %}<span class="stars" aria-label="{{ r.stars }} stars">{{ "★" * r.stars }}</span> {% endif %}{{ r.author_first_name or "Google reviewer" }}</footer>
+      </blockquote>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section id="visit">
+  <div class="wrap visit">
+    <div>
+      <h2>Hours and location</h2>
+      <p>{{ lead.address.street }}<br>{{ lead.address.city }}, {{ lead.address.region }} {{ lead.address.postal_code }}</p>
+      {% if lead.service_area %}<p class="muted">Serving {{ lead.service_area | join(", ") }}</p>{% endif %}
+      <p><a href="tel:{{ tel }}">{{ lead.phone }}</a></p>
+      {% if hours %}
+      <table class="hours">
+        {% for day, text in hours %}<tr><td>{{ day }}</td><td>{{ text }}</td></tr>{% endfor %}
+      </table>
+      {% endif %}
+    </div>
+    <iframe class="map" title="Map to {{ lead.business_name }}" src="{{ map_embed_url }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>{{ c.closing_heading }}</h2>
+    <p>{{ c.closing_text }}</p>
+    <a class="btn btn-accent" href="tel:{{ tel }}">Call {{ lead.phone }}</a>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© {{ year }} {{ lead.business_name }}. {{ lead.address.city }}, {{ lead.address.region }}.</span>
+    <span>Website preview by Doorway</span>
+  </div>
+</footer>
+</body>
+</html>
