@@ -1,0 +1,7 @@
+[Unit]
+Description=Doorway: rebuild dashboard data
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.venvs/lasso/bin/python %h/project-doorway/dashboard/build.py

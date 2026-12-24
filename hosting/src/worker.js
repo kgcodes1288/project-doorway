@@ -2,12 +2,13 @@
 // <slug>.doorwaysite.com/<path>  ->  public/sites/<slug>/<path>
 // doorwaysite.com and www        ->  public/_root/<path>
 // Every response gets noindex. HTML pages for previews get the preview banner.
+// Preview page views and screenshot loads are logged to Analytics Engine (env.EVENTS).
 
 const ROOT_DOMAIN = "doorwaysite.com";
 const SLUG = /^[a-z0-9][a-z0-9-]{2,62}$/;
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const host = url.hostname.toLowerCase();
 
@@ -50,6 +51,8 @@ export default {
 
     if (res.status === 404) return notFound(env, url);
 
+    if (slug) ctx.waitUntil(track(request, env, slug, url.pathname, res));
+
     res = withNoindex(res);
     if (slug && (res.headers.get("Content-Type") || "").includes("text/html")) {
       res = new HTMLRewriter().on("body", new BannerInjector()).transform(res);
@@ -57,6 +60,35 @@ export default {
     return res;
   },
 };
+
+// kind: "view" for a page load, "open" for a screenshot (the email images loading).
+// agent: "human", "email_proxy" (Gmail/Yahoo image proxies), or "bot" (scanners, link previews, scripts).
+const EMAIL_PROXY = /GoogleImageProxy|YahooMailProxy|ggpht\.com/i;
+const BOT = /bot|crawl|spider|preview|scan|curl|wget|python|httpx|go-http|java\/|okhttp|headless|doorway-factory|facebookexternalhit|whatsapp|slack|discord|telegram|skype|microsoft office|safelinks|barracuda|proofpoint|mimecast|symantec|zgrab|monitor/i;
+
+async function track(request, env, slug, path, res) {
+  if (!env.EVENTS) return;
+  const type = res.headers.get("Content-Type") || "";
+  let kind;
+  if (type.includes("text/html")) kind = "view";
+  else if (path.startsWith("/_doorway/") && path.endsWith(".png")) kind = "open";
+  else return;
+  const ua = request.headers.get("User-Agent") || "";
+  const agent = EMAIL_PROXY.test(ua) ? "email_proxy" : (!ua || BOT.test(ua)) ? "bot" : "human";
+  const device = /Mobi|Android|iPhone|iPad/i.test(ua) ? "mobile" : "desktop";
+  const cf = request.cf || {};
+  const ip = request.headers.get("CF-Connecting-IP") || "";
+  const day = new Date().toISOString().slice(0, 10);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${ip}|${ua}|${day}|doorway`));
+  const visitor = [...new Uint8Array(digest)].slice(0, 6).map((b) => b.toString(16).padStart(2, "0")).join("");
+  let ref = "";
+  try { ref = new URL(request.headers.get("Referer") || "").hostname; } catch {}
+  env.EVENTS.writeDataPoint({
+    indexes: [slug],
+    blobs: [slug, kind, agent, device, cf.country || "", cf.region || "", cf.city || "", visitor, ref, path.slice(0, 100), ua.slice(0, 200)],
+    doubles: [1],
+  });
+}
 
 function withNoindex(res) {
   const out = new Response(res.body, res);

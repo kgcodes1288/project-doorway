@@ -8,6 +8,7 @@
     { "pattern": "doorwaysite.com/*", "zone_name": "doorwaysite.com" },
     { "pattern": "*.doorwaysite.com/*", "zone_name": "doorwaysite.com" }
   ],
+  "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "doorway_events" }],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

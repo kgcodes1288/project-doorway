@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doorway Tracker</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f6f4; --surface: #fcfcfb; --line: #e4e3df; --grid: #ecebe7;
+    --text: #0b0b0b; --text-2: #52514e; --muted: #7a7974;
+    --series-1: #2a78d6; --series-1-soft: #d7e6f8;
+    --good: #0d7a3a; --warn: #a15c00; --bad: #b42318;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --bg: #121211; --surface: #1a1a19; --line: #2e2e2c; --grid: #262624;
+      --text: #ffffff; --text-2: #c3c2b7; --muted: #95948c;
+      --series-1: #3987e5; --series-1-soft: #1f3550;
+      --good: #4cc07a; --warn: #e0a040; --bad: #f07a6e;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121211; --surface: #1a1a19; --line: #2e2e2c; --grid: #262624;
+    --text: #ffffff; --text-2: #c3c2b7; --muted: #95948c;
+    --series-1: #3987e5; --series-1-soft: #1f3550;
+    --good: #4cc07a; --warn: #e0a040; --bad: #f07a6e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
+  h1 { font-size: 1.6rem; margin: 0; }
+  h2 { font-size: 1.05rem; margin: 0 0 12px; }
+  .sub { color: var(--text-2); font-size: .9rem; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-bottom: 16px; }
+  .tile .label { color: var(--text-2); font-size: .85rem; }
+  .tile .num { font-size: 1.9rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .tile .note { color: var(--muted); font-size: .8rem; }
+  .grid2 { display: grid; gap: 16px; grid-template-columns: 1fr; margin-bottom: 16px; }
+  @media (min-width: 900px) { .grid2 { grid-template-columns: 1fr 1.4fr; } }
+  .funnel-row { display: grid; grid-template-columns: 92px 1fr 88px; align-items: center; gap: 10px; margin: 8px 0; font-size: .9rem; }
+  .funnel-row .bar-track { height: 18px; position: relative; }
+  .funnel-row .bar { height: 18px; background: var(--series-1); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .funnel-row .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+  .funnel-row .val span { color: var(--muted); }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; height: 220px; overflow: visible; }
+  .tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: .85rem; box-shadow: 0 6px 18px rgba(0,0,0,.12); display: none; white-space: nowrap; z-index: 5; }
+  .legend { color: var(--text-2); font-size: .85rem; margin-top: 6px; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--series-1); margin-right: 6px; vertical-align: -1px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  input[type=search] { flex: 1 1 220px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; }
+  select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--text-2); font-weight: 600; cursor: pointer; user-select: none; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .78rem; border: 1px solid var(--line); color: var(--text-2); }
+  .pill.built, .pill.paid, .pill.live { color: var(--good); border-color: currentColor; }
+  .pill.needs_review, .pill.failed { color: var(--bad); border-color: currentColor; }
+  .pill.invalid, .pill.unsupported, .pill.queued { color: var(--warn); border-color: currentColor; }
+  .pill.expired { color: var(--muted); }
+  a { color: var(--series-1); }
+  .feed { list-style: none; margin: 0; padding: 0; max-height: 360px; overflow: auto; }
+  .feed li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+  .feed .when { color: var(--muted); font-size: .8rem; }
+  .issues { display: flex; flex-wrap: wrap; gap: 8px; }
+  .empty { color: var(--muted); padding: 12px 0; }
+  .warnbar { background: var(--surface); border: 1px solid var(--warn); color: var(--warn); border-radius: 10px; padding: 8px 12px; margin-bottom: 12px; display: none; }
+  details { margin-top: 16px; color: var(--text-2); font-size: .88rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Doorway</h1>
+    <span class="sub" id="updated">Loading…</span>
+  </header>
+  <div class="warnbar" id="warn">Visit data could not be refreshed on the last update. Lead and outcome numbers are current.</div>
+
+  <section class="tiles" id="tiles"></section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Funnel</h2>
+      <div id="funnel"></div>
+      <div class="issues" id="issues" style="margin-top:12px"></div>
+    </section>
+    <section class="card">
+      <h2>Preview clicks per day</h2>
+      <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+      <div class="legend"><span class="swatch"></span>Clicks by people, last 30 days. Hover a bar for visitors and email opens.</div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>Leads</h2>
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Search business, city or trade" aria-label="Search leads">
+      <select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option></select>
+    </div>
+    <div class="table-wrap"><table id="leads"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Recent activity</h2>
+    <ul class="feed" id="feed"></ul>
+  </section>
+
+  <details>
+    <summary>How these numbers are counted</summary>
+    <p><b>Leads</b> are files Grok wrote in the leads repo. <b>Built</b> means a preview went live. <b>Emailed</b>, <b>Replied</b> and <b>Paid</b> come from Grok's outcome files.</p>
+    <p><b>Clicks</b> are preview page loads by people. Email security scanners, link previews and scripts are left out. <b>Visitors</b> counts distinct devices per day. <b>Opened</b> means the email's screenshot image loaded, or the owner clicked. Gmail caches images, so opens are a lower bound.</p>
+    <p>Times are Pacific. Visit tracking started on December 24, 2026.</p>
+  </details>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TZ = "America/Los_Angeles";
+const fmtDT = (s) => s ? new Date(s).toLocaleString("en-US", {timeZone: TZ, month: "short", day: "numeric", hour: "numeric", minute: "2-digit"}) : "";
+const fmtD = (s) => s ? new Date(s).toLocaleDateString("en-US", {timeZone: TZ, month: "short", day: "numeric"}) : "";
+const pct = (a, b) => b ? Math.round(100 * a / b) + "%" : "";
+const LABEL = {built: "Built", queued: "Queued", invalid: "Invalid", unsupported: "Unsupported", needs_review: "Needs review", failed: "Failed", expired: "Expired"};
+
+let D, sortKey = "activity", sortDir = -1;
+
+fetch("data.json", {cache: "no-store"}).then((r) => r.json()).then((d) => { D = d; render(); });
+
+function render() {
+  const t = D.totals;
+  $("updated").textContent = "Updated " + fmtDT(D.generated_at) + " PT";
+  if (!D.analytics_ok) $("warn").style.display = "block";
+
+  const tiles = [
+    ["Leads from Grok", t.leads, ""],
+    ["Sites built", t.built, pct(t.built, t.leads) + (t.leads ? " of leads" : "")],
+    ["Emailed", t.emailed, pct(t.emailed, t.built) + (t.built ? " of built" : "")],
+    ["Opened", t.opened, pct(t.opened, t.emailed) + (t.emailed ? " of emailed" : "")],
+    ["Clicked", t.clicked, `${t.clicks} ${t.clicks === 1 ? "click" : "clicks"}, ${t.visitors} ${t.visitors === 1 ? "visitor" : "visitors"}`],
+    ["Replied", t.replied, pct(t.replied, t.emailed) + (t.emailed ? " of emailed" : "")],
+    ["Converted", t.paid, t.live ? `${t.live} live` : (t.emailed ? pct(t.paid, t.emailed) + " of emailed" : "paid")],
+  ];
+  $("tiles").innerHTML = tiles.map(([l, n, note]) =>
+    `<div class="card tile"><div class="label">${l}</div><div class="num">${n}</div><div class="note">${esc(note) || "&nbsp;"}</div></div>`).join("");
+
+  const steps = [["Leads", t.leads], ["Built", t.built], ["Emailed", t.emailed], ["Opened", t.opened],
+                 ["Clicked", t.clicked], ["Replied", t.replied], ["Paid", t.paid]];
+  const max = Math.max(1, t.leads);
+  $("funnel").innerHTML = steps.map(([l, n], i) =>
+    `<div class="funnel-row" title="${l}: ${n}"><span>${l}</span><div class="bar-track"><div class="bar" style="width:${100 * n / max}%"></div></div>` +
+    `<span class="val">${n} <span>${i ? pct(n, steps[i - 1][1]) : ""}</span></span></div>`).join("");
+
+  const sc = D.status_counts || {};
+  const issues = ["needs_review", "failed", "invalid", "unsupported", "queued", "expired"].filter((k) => sc[k]);
+  $("issues").innerHTML = issues.length ? issues.map((k) => `<span class="pill ${k}">${LABEL[k]}: ${sc[k]}</span>`).join("") : "";
+
+  drawChart(D.daily);
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => drawChart(D.daily), 150); });
+
+  const statuses = [...new Set(D.leads.map((l) => l.status))];
+  $("statusFilter").innerHTML = `<option value="">All statuses</option>` + statuses.map((s) => `<option value="${s}">${LABEL[s] || s}</option>`).join("");
+  $("q").oninput = drawTable; $("statusFilter").onchange = drawTable;
+  drawTable();
+
+  $("feed").innerHTML = D.recent.length ? D.recent.map((e) => {
+    const what = e.kind === "open" ? "email opened (screenshot loaded)" : `preview opened on ${e.device}`;
+    return `<li><b>${esc(e.business)}</b>: ${what}${e.place ? " · " + esc(e.place) : ""}<div class="when">${fmtDT(e.at)} PT</div></li>`;
+  }).join("") : `<li class="empty">No visits yet.</li>`;
+}
+
+function drawChart(days) {
+  const box = $("chart"), tip = $("tip");
+  box.querySelector("svg")?.remove();
+  const W = Math.max(300, box.clientWidth), H = 220, L = 30, R = 8, T = 10, B = 26;
+  const max = Math.max(4, ...days.map((d) => d.views));
+  const step = Math.ceil(max / 4);
+  const top = step * 4;
+  const bw = (W - L - R) / days.length;
+  const y = (v) => T + (H - T - B) * (1 - v / top);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Preview clicks per day, last 30 days">`;
+  for (let v = 0; v <= top; v += step) {
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)" stroke-width="1"/>`;
+    s += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}</text>`;
+  }
+  days.forEach((d, i) => {
+    const x = L + i * bw + 1, w = Math.max(2, bw - 2), h = H - B - y(d.views);
+    if (d.views) s += `<path d="M${x},${H - B} v${-Math.max(0, h - 4)} q0,-4 4,-4 h${w - 8} q4,0 4,4 v${Math.max(0, h - 4)} z" fill="var(--series-1)"/>`;
+    s += `<rect class="hit" data-i="${i}" x="${L + i * bw}" y="${T}" width="${bw}" height="${H - T - B}" fill="transparent"/>`;
+    const last = i === days.length - 1;
+    if ((days.length - 1 - i) % 7 === 0) s += `<text x="${last ? x + w : x + w / 2}" y="${H - 8}" text-anchor="${last ? "end" : "middle"}" font-size="11" fill="var(--muted)">${fmtD(d.date + "T12:00:00")}</text>`;
+  });
+  s += `</svg>`;
+  box.insertAdjacentHTML("afterbegin", s);
+  box.querySelectorAll(".hit").forEach((r) => {
+    r.addEventListener("mousemove", (ev) => {
+      const d = days[+r.dataset.i];
+      tip.innerHTML = `<b>${fmtD(d.date + "T12:00:00")}</b><br>${d.views} clicks · ${d.visitors} visitors<br>${d.opens} email opens`;
+      const b = box.getBoundingClientRect();
+      tip.style.display = "block";
+      tip.style.left = Math.min(ev.clientX - b.left + 12, b.width - tip.offsetWidth - 4) + "px";
+      tip.style.top = (ev.clientY - b.top - 10) + "px";
+      r.setAttribute("fill", "var(--series-1-soft)"); r.setAttribute("fill-opacity", ".5");
+    });
+    r.addEventListener("mouseleave", () => { tip.style.display = "none"; r.setAttribute("fill", "transparent"); });
+  });
+}
+
+const COLS = [
+  ["business", "Business"], ["status", "Status"], ["city", "City"], ["emailed_at", "Emailed"],
+  ["opens", "Opens", 1], ["clicks", "Clicks", 1], ["visitors", "Visitors", 1],
+  ["first_click", "First click"], ["last_click", "Last click"], ["last_outcome", "Outcome"], ["expires_at", "Preview until"],
+];
+
+function drawTable() {
+  const q = $("q").value.trim().toLowerCase(), sf = $("statusFilter").value;
+  let rows = D.leads.filter((l) => (!sf || l.status === sf) &&
+    (!q || [l.business, l.city, l.trade, l.id].join(" ").toLowerCase().includes(q)));
+  const val = (l, k) => k === "activity" ? (l.last_click || l.result_at || l.found_at || "") : (l[k] ?? "");
+  rows.sort((a, b) => { const x = val(a, sortKey), y = val(b, sortKey); return (x > y ? 1 : x < y ? -1 : 0) * sortDir; });
+  const head = `<tr>${COLS.map(([k, l, n]) => `<th class="${n ? "num" : ""}" data-k="${k}">${l}${sortKey === k ? (sortDir > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr>`;
+  const body = rows.map((l) => `<tr>
+    <td>${l.preview_url ? `<a href="${esc(l.preview_url)}" target="_blank" rel="noopener">${esc(l.business)}</a>` : esc(l.business)}<div class="sub">${esc(l.trade || "")}</div></td>
+    <td><span class="pill ${esc(l.status)}">${LABEL[l.status] || esc(l.status)}</span></td>
+    <td>${esc(l.city)}</td>
+    <td>${fmtD(l.emailed_at)}</td>
+    <td class="num">${l.opens || ""}</td>
+    <td class="num">${l.clicks || ""}</td>
+    <td class="num">${l.visitors || ""}</td>
+    <td>${fmtDT(l.first_click)}</td>
+    <td>${fmtDT(l.last_click)}</td>
+    <td>${esc((l.last_outcome || "").replace("_", " "))}</td>
+    <td>${fmtD(l.expires_at)}</td></tr>`).join("");
+  $("leads").innerHTML = head + (body || `<tr><td colspan="${COLS.length}" class="empty">No leads match.</td></tr>`);
+  $("leads").querySelectorAll("th").forEach((th) => th.onclick = () => {
+    const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : -1; sortKey = k; drawTable();
+  });
+}
+</script>
+<script src="/ask.js"></script>
+</body>
+</html>
