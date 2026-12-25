@@ -53,6 +53,9 @@ CATEGORIES = {
     "seafood": (["restaurant"], "seafood platter shrimp", "seafood, fish, shrimp"),
     "dessert": (["restaurant"], "dessert cake slice", "desserts, cakes, ice cream"),
     "dining": (["restaurant"], "restaurant interior tables", "dining rooms, restaurant interiors"),
+    "breakfast": (["restaurant"], "breakfast pancakes eggs", "breakfast, brunch, pancakes, eggs, diners"),
+    "latin": (["restaurant"], "cuban sandwich latin food", "Cuban, Latin American, Caribbean food"),
+    "bar": (["restaurant"], "tropical cocktails bar", "bars, cocktails, tiki bars, drinks"),
     "hair": (["salon"], "hair salon interior chairs", "hair salons, haircuts, styling, color"),
     "barber": (["salon"], "barbershop chair", "barbers, men's cuts, shaves"),
     "nails": (["salon"], "manicure nail polish", "nails, manicures, pedicures"),
@@ -73,6 +76,8 @@ CATEGORIES = {
     "boutique": (["retail"], "clothing boutique store", "clothing, boutiques, fashion"),
     "gifts": (["retail"], "gift shop shelves", "gifts, home goods, decor"),
     "florist": (["retail"], "flower shop bouquets", "flowers, florists, plants"),
+    "jewelry": (["retail"], "jewelry rings necklace display", "jewelry, watches, rings, repairs"),
+    "grocery": (["retail"], "fresh produce market", "grocery stores, markets, produce"),
 }
 
 

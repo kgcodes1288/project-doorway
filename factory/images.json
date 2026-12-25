@@ -81,6 +81,56 @@
    "user": "jackmac34"
   }
  ],
+ "bar": [
+  {
+   "id": 1869868,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/cocktails-drinks-glasses-beverages-1869868/",
+   "user": "Pexels"
+  },
+  {
+   "id": 1839361,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/margarita-cocktail-cold-drink-bar-1839361/",
+   "user": "Pexels"
+  },
+  {
+   "id": 4288602,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/drink-cocktail-summer-holiday-4288602/",
+   "user": "Engin_Akyurt"
+  },
+  {
+   "id": 4656332,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/bar-wine-drink-cocktail-alcohol-4656332/",
+   "user": "bishwas"
+  },
+  {
+   "id": 6950673,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/cocktail-drinks-cocktail-beverage-6950673/",
+   "user": "Anilsharma26"
+  },
+  {
+   "id": 4288621,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/drink-cocktail-summer-holiday-4288621/",
+   "user": "Engin_Akyurt"
+  },
+  {
+   "id": 7279423,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/drinks-cocktails-glasses-beverages-7279423/",
+   "user": "Anilsharma26"
+  },
+  {
+   "id": 1748144,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/bar-caribbean-maritime-drinks-1748144/",
+   "user": "fradellafra"
+  }
+ ],
  "barber": [
   {
    "id": 2165745,
@@ -323,6 +373,56 @@
    "license": "Pixabay Content License",
    "page": "https://pixabay.com/photos/clothes-hangers-shop-shopping-3987460/",
    "user": "OrnaW"
+  }
+ ],
+ "breakfast": [
+  {
+   "id": 2020863,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/pancakes-crepe-pancake-s%C3%BCsspeise-2020863/",
+   "user": "RitaE"
+  },
+  {
+   "id": 3497531,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/pancakes-crepe-pancake-eggs-milk-3497531/",
+   "user": "RitaE"
+  },
+  {
+   "id": 1427851,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/american-breakfast-breakfast-menu-1427851/",
+   "user": "DigitalMarketingAgency"
+  },
+  {
+   "id": 1834343,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/blackberries-breakfast-caffeine-1834343/",
+   "user": "Pexels"
+  },
+  {
+   "id": 4771885,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/cake-pancakes-sweet-food-dessert-4771885/",
+   "user": "4561474"
+  },
+  {
+   "id": 2607572,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/food-eat-breakfast-eggs-sunny-2607572/",
+   "user": "StockSnap"
+  },
+  {
+   "id": 1359445,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/breakfast-eggs-cheese-food-morning-1359445/",
+   "user": "adoproducciones"
+  },
+  {
+   "id": 1851255,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/dish-food-meal-rustic-table-1851255/",
+   "user": "Pexels"
   }
  ],
  "burger": [
@@ -1115,6 +1215,56 @@
    "user": "Bellahu123"
   }
  ],
+ "grocery": [
+  {
+   "id": 1493905,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/berries-blueberries-raspberries-1493905/",
+   "user": "Couleur"
+  },
+  {
+   "id": 2636,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/watermelons-fruits-produce-organic-2636/",
+   "user": "PublicDomainPictures"
+  },
+  {
+   "id": 1534494,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/fruits-pears-green-fresh-ripe-1534494/",
+   "user": "PIRO4D"
+  },
+  {
+   "id": 1004887,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/fruit-plums-fruit-market-1004887/",
+   "user": "JillWellington"
+  },
+  {
+   "id": 4354598,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/market-vegetables-eggplant-services-4354598/",
+   "user": "JaHo"
+  },
+  {
+   "id": 949913,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/supermarket-stalls-coolers-market-949913/",
+   "user": "ElasticComputeFarm"
+  },
+  {
+   "id": 1232944,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/grocery-shopping-supermarket-1232944/",
+   "user": "stevepb"
+  },
+  {
+   "id": 1275551,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/fruit-stand-fruits-produce-harvest-1275551/",
+   "user": "652234"
+  }
+ ],
  "gym": [
   {
    "id": 595529,
@@ -1415,6 +1565,50 @@
    "user": "ArtificialOG"
   }
  ],
+ "jewelry": [
+  {
+   "id": 977484,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/beads-rings-crafts-necklaces-977484/",
+   "user": "msalguero"
+  },
+  {
+   "id": 3355437,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/window-interpretation-necklaces-3355437/",
+   "user": "Ajale"
+  },
+  {
+   "id": 2123425,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/jewels-jewelry-ring-necklaces-2123425/",
+   "user": "Maatkare"
+  },
+  {
+   "id": 4401043,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/shopping-woman-jewellery-lifestyle-4401043/",
+   "user": "MICHOFF"
+  },
+  {
+   "id": 3611277,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/wedding-rings-engagement-rings-3611277/",
+   "user": "qimono"
+  },
+  {
+   "id": 8220935,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/rings-marriage-gold-love-family-8220935/",
+   "user": "white_crows_nest"
+  },
+  {
+   "id": 7389356,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/jewel-diamond-ring-fashion-jewelry-7389356/",
+   "user": "PRISCILAFLORES"
+  }
+ ],
  "kitchen": [
   {
    "id": 2165756,
@@ -1513,6 +1707,26 @@
    "license": "Pixabay Content License",
    "page": "https://pixabay.com/photos/lawn-grass-grass-roll-lawn-roll-8083423/",
    "user": "Holtepus"
+  }
+ ],
+ "latin": [
+  {
+   "id": 3538455,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/club-sandwich-fast-food-snack-fries-3538455/",
+   "user": "DanielaElenaTentis"
+  },
+  {
+   "id": 1867208,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/bread-sandwich-food-plate-toast-1867208/",
+   "user": "Pexels"
+  },
+  {
+   "id": 8026582,
+   "license": "Pixabay Content License",
+   "page": "https://pixabay.com/photos/hamburger-sandwich-chicken-healthy-8026582/",
+   "user": "SylwesterL"
   }
  ],
  "lighting": [

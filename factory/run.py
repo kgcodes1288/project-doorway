@@ -376,6 +376,19 @@ def live_ok(lead_id):
 
 # ---------- main ----------
 
+SITE_IGNORED = ("owner_email", "source")  # never shown on the site, so editing them does not rebuild
+
+
+def site_hash(raw):
+    try:
+        d = json.loads(raw)
+    except json.JSONDecodeError:
+        return hashlib.sha256(raw).hexdigest()
+    if isinstance(d, dict):
+        d = {k: v for k, v in d.items() if k not in SITE_IGNORED}
+    return hashlib.sha256(json.dumps(d, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
 def write_result(lead_id, status, revision, message=None, **extra):
     res = {"lead_id": lead_id, "status": status, "revision": revision}
     res.update({k: v for k, v in extra.items() if v is not None})
@@ -406,7 +419,7 @@ def main():
     leads = {}
     for f in sorted((LEADS_REPO / "leads").glob("*.json")):
         raw = f.read_bytes()
-        leads[f.stem] = (raw, hashlib.sha256(raw).hexdigest())
+        leads[f.stem] = (raw, site_hash(raw))
 
     # place_id and phone owners, first come first served
     seen_place, seen_phone = {}, {}
@@ -465,14 +478,22 @@ def main():
             continue
         is_rebuild = st.get("status") == "built"
         notes = lead.get("revision_notes") if is_rebuild and lead.get("revision_notes") != st.get("notes") else None
-        previous = load_json(CONTENT_DIR / f"{lead_id}.json", None) if notes else None
-        new_revision = revision + 1 if is_rebuild else max(revision, 1)
+        cached = load_json(CONTENT_DIR / f"{lead_id}.json", None)
+        previous = cached if notes else None
+        # A data edit without revision notes refreshes the site with the copy the owner may already have seen,
+        # and keeps the preview end date. Only revision notes get new copy and a new 30 days.
+        refresh = is_rebuild and not notes and cached is not None
+        new_revision = revision + 1 if (is_rebuild and not refresh) else max(revision, 1)
+        keep_expiry = st.get("expires_ts") if refresh else None
         site_dir = SITES / lead_id
         staging = SITES / f".staging-{lead_id}"
         try:
             content, problems = None, []
             for attempt in range(2):
-                content = generate_content(lead, trade, notes, previous, problems or None)
+                if refresh and attempt == 0:
+                    content = cached
+                else:
+                    content = generate_content(lead, trade, notes, previous, problems or None)
                 shutil.rmtree(staging, ignore_errors=True)
                 staging.mkdir(parents=True)
                 (staging / "index.html").write_text(render(lead, trade, content))
@@ -491,7 +512,8 @@ def main():
             shutil.rmtree(site_dir, ignore_errors=True)
             staging.rename(site_dir)
             save_json(CONTENT_DIR / f"{lead_id}.json", content)
-            built_now.append((lead_id, sha, new_revision, lead.get("revision_notes"), notes, lead["trade"]))
+            built_now.append((lead_id, sha, new_revision, lead.get("revision_notes"), notes, lead["trade"],
+                              keep_expiry if content is cached else None, st.get("built_ts") if content is cached else None))
         except Exception as e:
             shutil.rmtree(staging, ignore_errors=True)
             log(f"{lead_id}: build error: {e}")
@@ -512,20 +534,20 @@ def main():
     if built_now or expired:
         deploy()
 
-    for lead_id, sha, rev, lead_notes, applied_notes, trade_key in built_now:
+    for lead_id, sha, rev, lead_notes, applied_notes, trade_key, keep_expiry, keep_built in built_now:
         if not live_ok(lead_id):
             write_result(lead_id, "failed", rev, "deployed but the preview did not load")
             notify("Doorway: preview not loading", lead_id)
             state[lead_id] = {**state.get(lead_id, {}), "sha": sha, "status": "failed", "revision": rev}
             continue
-        expires = now() + dt.timedelta(days=EXPIRE_DAYS)
+        expires = dt.datetime.fromtimestamp(keep_expiry, PACIFIC).replace(microsecond=0) if keep_expiry else now() + dt.timedelta(days=EXPIRE_DAYS)
         base = f"https://{lead_id}.{DOMAIN}"
         write_result(lead_id, "built", rev, f"applied revision notes: {applied_notes}"[:1000] if applied_notes else None,
                      preview_url=base + "/",
                      screenshots={"desktop": base + "/_doorway/desktop.png", "mobile": base + "/_doorway/mobile.png"},
                      template=trade_key, expires_at=expires.isoformat())
         state[lead_id] = {"sha": sha, "status": "built", "revision": rev, "notes": lead_notes,
-                          "built_ts": time.time(), "expires_ts": expires.timestamp()}
+                          "built_ts": keep_built or time.time(), "expires_ts": expires.timestamp()}
 
     for lead_id in expired:
         prev = load_json(LEADS_REPO / "results" / f"{lead_id}.json", {})
