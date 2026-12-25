@@ -1,0 +1,9 @@
+[Unit]
+Description=Messenger check every 2 minutes
+
+[Timer]
+OnBootSec=6min
+OnUnitInactiveSec=2min
+
+[Install]
+WantedBy=timers.target

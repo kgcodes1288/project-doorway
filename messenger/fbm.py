@@ -7,8 +7,11 @@ Karthick's personal Chrome profile is never automated.
   fbm.py read [N]          print the last N messages in the James Dennis chat (default 20)
   fbm.py send FILE         send the text in FILE to James Dennis (only after Karthick approves)
   fbm.py watch             timer job: restart the browser if it is closed, notify if Facebook logs out
+  fbm.py poll              timer job: notify Karthick's phone about new messages from James/Chief, log them to the inbox
 """
+import hashlib
 import json
+import re
 import subprocess
 import sys
 import time
@@ -23,6 +26,9 @@ STATE = Path.home() / ".local/share/doorway/messenger.json"
 SHOT = Path.home() / ".local/share/doorway/messenger.png"
 WATCH = Path.home() / ".local/share/doorway/messenger-watch.json"
 PROFILE = Path.home() / ".config/chrome-claude"
+POLL = Path.home() / ".local/share/doorway/messenger-poll.json"
+INBOX = Path.home() / ".local/share/doorway/inbox.jsonl"
+LABEL = re.compile(r"^Enter, Message sent (?P<time>.+?) by (?P<who>[^:]+): (?P<text>.*)$", re.S)
 NTFY = "https://ntfy.sh/" + (Path.home() / ".config/ntfy/topic").read_text().strip()
 
 
@@ -116,18 +122,74 @@ def open_thread(pg):
     return url
 
 
-def messages(pg, n):
-    rows = pg.evaluate(
-        "() => [...document.querySelectorAll('[role=\"main\"] [role=\"row\"]')]"
-        ".map(r => (r.innerText || '').trim()).filter(t => t)"
+def messages(pg, n=50):
+    """Messages in the open thread, oldest first: [{"time", "who", "text"}]. Times are as Chrome shows them (UTC on Lasso)."""
+    labels = pg.evaluate(
+        "() => [...document.querySelectorAll('[role=\"main\"] [aria-label]')]"
+        ".map(e => e.getAttribute('aria-label')).filter(l => l && l.startsWith('Enter, Message sent'))"
     )
-    return rows[-n:]
+    out = []
+    for l in labels:
+        m = LABEL.match(l.replace("\u202f", " "))
+        if m:
+            out.append({"time": m["time"], "who": m["who"].strip(), "text": m["text"].strip()})
+    return out[-n:]
+
+
+def shot(pg):
+    try:
+        pg.screenshot(path=str(SHOT), timeout=8000)
+    except Exception:
+        pass
+
+
+def poll():
+    with sync_playwright() as p:
+        pg = page(p)
+        if not logged_in(pg):
+            print("logged out (fb-watch handles the alert)")
+            return
+        url = thread_url(pg)
+        st = json.loads(POLL.read_text()) if POLL.exists() else {}
+        stale = time.time() - st.get("loaded", 0) > 1800
+        if not pg.url.startswith(url) or stale:
+            pg.goto(url, wait_until="domcontentloaded")
+            pg.wait_for_timeout(8000)
+            st["loaded"] = time.time()
+        if "Enter your PIN" in pg.inner_text("body"):
+            if not st.get("pin_alerted"):
+                notify("Messenger needs your PIN on Lasso", "Claude can't read Chief's messages until the PIN is entered in Claude's Chrome window.")
+                st["pin_alerted"] = True
+            POLL.write_text(json.dumps(st))
+            print("pin needed")
+            return
+        st["pin_alerted"] = False
+        msgs = messages(pg, 60)
+        seen = set(st.get("seen", []))
+        first_run = not seen
+        new = []
+        for m in msgs:
+            key = hashlib.sha256(f"{m['who']}|{m['text']}".encode()).hexdigest()[:16]
+            if key not in seen:
+                seen.add(key)
+                if not first_run and m["who"] != "You":
+                    new.append(m)
+        for m in new:
+            with INBOX.open("a") as f:
+                f.write(json.dumps({**m, "seen_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}) + "\n")
+            body = m["text"] if len(m["text"]) <= 400 else m["text"][:400] + "..."
+            notify(f"New message from {m['who']} (Chief)", body)
+        st["seen"] = list(seen)[-500:]
+        POLL.write_text(json.dumps(st))
+        print(f"{len(msgs)} messages, {len(new)} new" + (" (first run, marked all as seen)" if first_run else ""))
 
 
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
     if cmd == "watch":
         return watch()
+    if cmd == "poll":
+        return poll()
     with sync_playwright() as p:
         pg = page(p)
         if not logged_in(pg):
@@ -138,8 +200,8 @@ def main():
         elif cmd == "read":
             open_thread(pg)
             for m in messages(pg, int(sys.argv[2]) if len(sys.argv) > 2 else 20):
-                print("---\n" + m)
-            pg.screenshot(path=str(SHOT))
+                print(f"--- {m['time']} {m['who']}:\n{m['text']}")
+            shot(pg)
         elif cmd == "send":
             text = Path(sys.argv[2]).read_text().strip()
             open_thread(pg)
@@ -153,8 +215,8 @@ def main():
             pg.keyboard.press("Enter")
             pg.wait_for_timeout(3000)
             last = messages(pg, 3)
-            pg.screenshot(path=str(SHOT))
-            ok = any(text.split("\n")[0][:40] in m for m in last)
+            shot(pg)
+            ok = any(m["who"] == "You" and text.split("\n")[0][:40] in m["text"] for m in last)
             print("SENT" if ok else "SEND NOT CONFIRMED, check the screenshot")
 
 

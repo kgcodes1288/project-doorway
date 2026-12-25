@@ -1,0 +1,7 @@
+[Unit]
+Description=Check Messenger for new messages from James/Chief; notify Karthick's phone
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/flock -n /tmp/fb-poll.lock %h/.venvs/lasso/bin/python %h/project-doorway/messenger/fbm.py poll
+TimeoutStartSec=300

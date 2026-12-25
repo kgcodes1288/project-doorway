@@ -1,0 +1,6 @@
+[Unit]
+Description=Check Facebook login in Claude's browser on Lasso; notify on sign-out
+
+[Service]
+Type=oneshot
+ExecStart=%h/.venvs/lasso/bin/python %h/project-doorway/messenger/fbm.py watch
