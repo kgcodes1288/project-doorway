@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Talk to Chief (James Dennis's Grok agent) over Facebook Messenger, through the automation
-Chrome on Lasso's desktop (Chrome for Testing, control port 127.0.0.1:9222).
+Chrome on Lasso's desktop: Google Chrome with its own profile (~/.config/chrome-claude), control port 127.0.0.1:9222.
+Karthick's personal Chrome profile is never automated.
 
   fbm.py status            is Facebook still logged in?
   fbm.py read [N]          print the last N messages in the James Dennis chat (default 20)
@@ -21,6 +22,7 @@ CONTACT = "James Dennis"
 STATE = Path.home() / ".local/share/doorway/messenger.json"
 SHOT = Path.home() / ".local/share/doorway/messenger.png"
 WATCH = Path.home() / ".local/share/doorway/messenger-watch.json"
+PROFILE = Path.home() / ".config/chrome-claude"
 NTFY = "https://ntfy.sh/" + (Path.home() / ".config/ntfy/topic").read_text().strip()
 
 
@@ -40,8 +42,9 @@ def browser_up():
 
 
 def start_browser():
-    subprocess.Popen(["/usr/local/bin/chromium", "--remote-debugging-port=9222", "--remote-debugging-address=127.0.0.1",
-                      "--restore-last-session", "--no-first-run"],
+    subprocess.Popen(["/usr/bin/google-chrome-stable", f"--user-data-dir={PROFILE}", "--remote-debugging-port=9222",
+                      "--remote-debugging-address=127.0.0.1", "--restore-last-session", "--no-first-run",
+                      "--no-default-browser-check"],
                      env={"DISPLAY": ":1", "HOME": str(Path.home()), "PATH": "/usr/bin:/bin"},
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
     for _ in range(20):
@@ -60,9 +63,9 @@ def watch():
             status = "ok" if logged_in(page(p)) else "logged_out"
     if status != last.get("status"):
         if status == "logged_out":
-            notify("Facebook signed out on Lasso", "Claude can't message Chief until you log in again in the automation Chrome on Lasso's desktop.")
+            notify("Facebook signed out on Lasso", "Claude can't message Chief until you log in again in Claude's Chrome window on Lasso's desktop.")
         elif status == "browser_down":
-            notify("Claude's browser won't start on Lasso", "The automation Chrome on display :1 could not be started. Facebook messaging is paused.")
+            notify("Claude's browser won't start on Lasso", "Claude's Chrome window on display :1 could not be started. Facebook messaging is paused.")
         elif last.get("status") in ("logged_out", "browser_down"):
             notify("Facebook is back on Lasso", "Claude can message Chief again.")
     WATCH.write_text(json.dumps({"status": status, "at": time.strftime("%Y-%m-%dT%H:%M:%S")}))
