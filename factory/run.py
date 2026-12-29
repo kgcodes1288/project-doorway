@@ -31,7 +31,10 @@ STATE_FILE = DATA / "state.json"
 CONTENT_DIR = DATA / "content"
 
 DOMAIN = "doorwaysite.com"
-EXPIRE_DAYS = 30
+EXPIRE_DAYS = 30          # cap for a preview that is never emailed
+EMAIL_DAYS = 7            # a preview stays up 7 days after the owner is emailed (Karthick, 2026-12-29)
+EASTERN = ZoneInfo("America/New_York")
+GRANDFATHERED = "keep promised date"  # emailed before the 7-day rule; keeps the date their email gave
 MAX_BUILDS_PER_RUN = 5
 MAX_BUILDS_PER_HOUR = 20
 CLAUDE_MODEL = "sonnet"
@@ -399,6 +402,44 @@ def write_result(lead_id, status, revision, message=None, **extra):
     log(f"result {lead_id}: {status} r{revision}" + (f" ({message})" if message else ""))
 
 
+def first_emailed(lead_id):
+    o = load_json(LEADS_REPO / "outcomes" / f"{lead_id}.json", {})
+    times = sorted(e["at"] for e in o.get("events", []) if isinstance(e, dict) and e.get("type") == "emailed" and e.get("at"))
+    return times[0] if times else None
+
+
+def email_expiry(emailed_at):
+    """End of the day (Eastern) seven days after the email."""
+    t = dt.datetime.fromisoformat(emailed_at.replace("Z", "+00:00"))
+    t = t.replace(tzinfo=EASTERN) if t.tzinfo is None else t.astimezone(EASTERN)
+    d = t.date() + dt.timedelta(days=EMAIL_DAYS)
+    return dt.datetime(d.year, d.month, d.day, 23, 59, 59, tzinfo=EASTERN)
+
+
+def apply_email_expiry(state):
+    """Once a lead is emailed, its preview ends 7 days after the email. Returns the lead ids whose result changed."""
+    changed = []
+    for lead_id, st in state.items():
+        if st.get("status") != "built" or st.get("expiry_rule"):
+            continue
+        sent = first_emailed(lead_id)
+        if not sent:
+            continue
+        exp = email_expiry(sent)
+        path = LEADS_REPO / "results" / f"{lead_id}.json"
+        res = load_json(path, {})
+        if not res:
+            continue
+        res["expires_at"] = exp.isoformat()
+        res["updated_at"] = now().isoformat()
+        save_json(path, res)
+        st["expires_ts"] = exp.timestamp()
+        st["expiry_rule"] = "email+7"
+        changed.append(lead_id)
+        log(f"{lead_id}: emailed {sent}, preview now ends {exp.date()}")
+    return changed
+
+
 def outcome_types(lead_id):
     o = load_json(LEADS_REPO / "outcomes" / f"{lead_id}.json", {})
     return {e.get("type") for e in o.get("events", []) if isinstance(e, dict)}
@@ -522,6 +563,9 @@ def main():
             notify("Doorway: build failed", f"{lead_id}: {str(e)[:200]}")
             changed = True
 
+    if apply_email_expiry(state):
+        changed = True
+
     # expiry
     expired = []
     for lead_id, st in state.items():
@@ -540,13 +584,19 @@ def main():
             notify("Doorway: preview not loading", lead_id)
             state[lead_id] = {**state.get(lead_id, {}), "sha": sha, "status": "failed", "revision": rev}
             continue
-        expires = dt.datetime.fromtimestamp(keep_expiry, PACIFIC).replace(microsecond=0) if keep_expiry else now() + dt.timedelta(days=EXPIRE_DAYS)
+        if keep_expiry:
+            expires = dt.datetime.fromtimestamp(keep_expiry, PACIFIC).replace(microsecond=0)
+        elif first_emailed(lead_id):
+            expires = now() + dt.timedelta(days=EMAIL_DAYS)  # a revision after the owner was emailed: 7 more days
+        else:
+            expires = now() + dt.timedelta(days=EXPIRE_DAYS)
         base = f"https://{lead_id}.{DOMAIN}"
         write_result(lead_id, "built", rev, f"applied revision notes: {applied_notes}"[:1000] if applied_notes else None,
                      preview_url=base + "/",
                      screenshots={"desktop": base + "/_doorway/desktop.png", "mobile": base + "/_doorway/mobile.png"},
                      template=trade_key, expires_at=expires.isoformat())
-        state[lead_id] = {"sha": sha, "status": "built", "revision": rev, "notes": lead_notes,
+        rule = state.get(lead_id, {}).get("expiry_rule") if keep_expiry else ("email+7" if first_emailed(lead_id) else None)
+        state[lead_id] = {"sha": sha, "status": "built", "revision": rev, "notes": lead_notes, "expiry_rule": rule,
                           "built_ts": keep_built or time.time(), "expires_ts": expires.timestamp()}
 
     for lead_id in expired:

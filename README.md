@@ -10,7 +10,7 @@ Project Doorway finds local businesses that are listed on Google but have no web
 2. **Build.** The factory picks a template for the trade, writes the copy from the lead, renders the site, and checks it in a real browser at desktop and phone sizes.
 3. **Host.** The finished static site goes to Cloudflare at `<business>.<preview-domain>`, with a preview banner and `noindex`.
 4. **Reach out.** The lead agent sends the owner a short email with the preview link and screenshots.
-5. **Go live.** If the owner wants it, the site moves to their own domain. Unpurchased previews expire after 30 days.
+5. **Go live.** If the owner wants it, the site moves to their own domain. Previews stay up 7 days after the owner is emailed (30 days at most if never emailed).
 
 ## Hand-off
 
