@@ -204,8 +204,18 @@ def main():
             shot(pg)
         elif cmd == "send":
             text = Path(sys.argv[2]).read_text().strip()
-            open_thread(pg)
-            box = pg.locator('[role="main"] [contenteditable="true"][role="textbox"]').last
+            url = open_thread(pg)
+            # Close chat popups so the only message box is the James Dennis thread (Dec 27 misfire).
+            pg.evaluate("() => document.querySelectorAll('[aria-label=\"Close chat\"]').forEach(b => b.click())")
+            pg.wait_for_timeout(1000)
+            main_el = pg.locator('[role="main"]')
+            if not pg.url.startswith(url) or CONTACT not in main_el.inner_text()[:400]:
+                print(f"ABORT: open conversation is not {CONTACT}")
+                sys.exit(3)
+            box = main_el.locator('[contenteditable="true"][role="textbox"]')
+            if box.count() != 1:
+                print(f"ABORT: expected one message box, found {box.count()}")
+                sys.exit(3)
             box.click()
             for i, line in enumerate(text.split("\n")):
                 if i:
@@ -216,8 +226,10 @@ def main():
             pg.wait_for_timeout(3000)
             last = messages(pg, 3)
             shot(pg)
-            ok = any(m["who"] == "You" and text.split("\n")[0][:40] in m["text"] for m in last)
-            print("SENT" if ok else "SEND NOT CONFIRMED, check the screenshot")
+            pg.wait_for_timeout(4000)
+            failed = "Couldn't send" in main_el.inner_text() or "Couldn\u2019t send" in main_el.inner_text()
+            ok = not failed and any(m["who"] == "You" and text.split("\n")[0][:40] in m["text"] for m in last)
+            print("SENT" if ok else ("FAILED: Messenger shows Couldn't send. Refresh and retry." if failed else "SEND NOT CONFIRMED, check the screenshot"))
 
 
 if __name__ == "__main__":
