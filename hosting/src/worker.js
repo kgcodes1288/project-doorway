@@ -116,7 +116,7 @@ async function notFound(env, url) {
   return withNoindex(res);
 }
 
-const BANNER = `<div id="doorway-banner" style="position:sticky;top:0;z-index:2147483647;background:#1f2937;color:#fff;font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;padding:10px 16px;">This is a free preview website. Like it? Reply to our email and it can be yours.</div>`;
+const BANNER = `<div id="doorway-banner" style="position:relative;z-index:20;background:#1f2937;color:#fff;font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;padding:10px 16px;">This is a free preview website. Like it? Reply to our email and it can be yours.</div>`;
 
 class BannerInjector {
   element(el) {
