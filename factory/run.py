@@ -310,6 +310,8 @@ def render(lead, trade, content):
         map_embed_url="https://www.google.com/maps?output=embed&q=" + urllib.parse.quote(full_address),
         stars_text="★" * int(round(stars)), jsonld=jsonld, year=now().year, photos=pick_photos(lead["lead_id"], content),
         site_url=f"https://{lead['lead_id']}.{DOMAIN}",
+        order_links=[{**o, "name": o.get("label") or {"doordash": "DoorDash", "ubereats": "Uber Eats", "grubhub": "Grubhub"}.get(o["platform"], "our website")}
+                     for o in lead.get("order_links", [])],
         favicon=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="{trade["palettes"][content["palette"]]["primary"]}"/><text x="32" y="44" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">{(lead["business_name"].strip() or "D")[0].upper()}</text></svg>',
         style=style, theme=load_json(PROJECT / "factory/fonts.json", {}).get(style.get("font") or trade.get("font")),
     )
