@@ -21,8 +21,8 @@ export default {
       return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
     }
 
-    // Shared photo library, same files for every site.
-    if (url.pathname.startsWith("/_img/")) {
+    // Shared photo library and fonts, same files for every site.
+    if (url.pathname.startsWith("/_img/") || url.pathname.startsWith("/_fonts/")) {
       const img = await env.ASSETS.fetch(new Request(new URL(url.pathname, url.origin), request));
       if (img.status !== 200) return notFound(env, url);
       const out = withNoindex(img);

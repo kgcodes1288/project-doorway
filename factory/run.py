@@ -308,6 +308,7 @@ def render(lead, trade, content):
         hours=hours, today_hours=summary,
         map_embed_url="https://www.google.com/maps?output=embed&q=" + urllib.parse.quote(full_address),
         stars_text="★" * int(round(stars)), jsonld=jsonld, year=now().year, photos=pick_photos(lead["lead_id"], content),
+        style=load_json(PROJECT / "factory/styles.json", {}).get(lead["lead_id"], {}),
     )
 
 

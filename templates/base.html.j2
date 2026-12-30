@@ -71,10 +71,25 @@
   .cta h2 { margin-bottom: 12px; }
   .cta p { margin: 0 0 24px; opacity: .95; }
   /* Phones turn phone numbers in text into links; on the colored bands keep them readable. */
-  .cta a:not(.btn), .hero a:not(.btn), .cta a[x-apple-data-detectors], .hero a[x-apple-data-detectors] { color: #fff !important; font-weight: 700; text-decoration: underline !important; text-underline-offset: 3px; }
+  .cta a:not(.btn), .hero-copy a:not(.btn), .cta a[x-apple-data-detectors], .hero-copy a[x-apple-data-detectors] { color: #fff !important; font-weight: 700; text-decoration: underline !important; text-underline-offset: 3px; }
   footer.site { padding: 28px 0; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line); }
   footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
   .muted { color: var(--muted); }
+{% if style.font == "rugged" %}
+  @font-face { font-family: "Oswald"; src: url("../../_fonts/oswald.woff2") format("woff2"); font-weight: 200 700; font-display: swap; }
+  @font-face { font-family: "Source Sans 3"; src: url("../../_fonts/source-sans-3.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+  body { font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 18px; }
+  h1, h2, h3, .brand, .btn, .contact-card .phone { font-family: "Oswald", "Arial Narrow", system-ui, sans-serif; letter-spacing: .01em; }
+  h1 { font-weight: 700; letter-spacing: .005em; line-height: 1.08; }
+  h2 { font-weight: 600; font-size: clamp(1.7rem, 3.4vw, 2.3rem); }
+  h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 12px; border-radius: 2px; background: var(--accent); }
+  .cta h2::after { margin-left: auto; margin-right: auto; }
+  h3 { font-weight: 600; font-size: 1.2rem; letter-spacing: .02em; }
+  .brand { font-weight: 600; font-size: 1.25rem; text-transform: uppercase; letter-spacing: .04em; }
+  .btn { font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: .98rem; }
+  .btn-sm { font-size: .9rem; }
+  .eyebrow { display: inline-block; margin: 0 0 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); font: 600 .85rem/1 "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+{% endif %}
 </style>
 </head>
 <body>
@@ -90,6 +105,7 @@
   {% if photos.hero %}<img class="hero-bg" src="{{ photos.hero.lg }}" srcset="{{ photos.hero.sm }} 800w, {{ photos.hero.lg }} 1600w" sizes="100vw" alt="" fetchpriority="high"><div class="hero-shade"></div>{% endif %}
   <div class="wrap hero-grid">
    <div class="hero-copy">
+    {% if style.eyebrow %}<div class="eyebrow">{{ style.eyebrow }}</div>{% endif %}
     <h1>{{ c.headline }}</h1>
     <p>{{ c.subheadline }}</p>
     <div class="actions">
