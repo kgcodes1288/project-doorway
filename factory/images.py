@@ -38,6 +38,7 @@ CATEGORIES = {
     "roofing": (["home_services"], "roof shingles house", "roofing, roof repair, gutters"),
     "cleaning": (["home_services"], "cleaning supplies home", "house cleaning, janitorial"),
     "landscaping": (["home_services"], "landscaped garden lawn", "landscaping, lawn care, gardens"),
+    "tree": (["home_services"], "tree trimming chainsaw arborist", "tree trimming, tree removal, stump grinding, storm cleanup"),
     "construction": (["home_services"], "house construction framing", "construction, additions, framing, remodeling"),
     "house": (["home_services"], "suburban house exterior", "homes in general, exteriors"),
     "food": (["restaurant"], "restaurant food dish plate", "food in general, dishes"),
