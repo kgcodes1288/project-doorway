@@ -1,0 +1,138 @@
+{
+ "rugged": {
+  "head": "Oswald",
+  "body": "Source Sans 3",
+  "head_weight": 700,
+  "h2_weight": 600,
+  "upper_ui": true,
+  "head_spacing": ".01em",
+  "fallback_head": "Arial Narrow, sans-serif",
+  "faces": [
+   {
+    "family": "Oswald",
+    "file": "oswald-500-700.woff2",
+    "weight": "500 700"
+   },
+   {
+    "family": "Source Sans 3",
+    "file": "source-sans-3-400-700.woff2",
+    "weight": "400 700"
+   }
+  ]
+ },
+ "sporty": {
+  "head": "Barlow Condensed",
+  "body": "Barlow",
+  "head_weight": 700,
+  "h2_weight": 700,
+  "upper_ui": true,
+  "head_spacing": ".01em",
+  "fallback_head": "Arial Narrow, sans-serif",
+  "faces": [
+   {
+    "family": "Barlow Condensed",
+    "file": "barlow-condensed-600.woff2",
+    "weight": "600"
+   },
+   {
+    "family": "Barlow Condensed",
+    "file": "barlow-condensed-700.woff2",
+    "weight": "700"
+   },
+   {
+    "family": "Barlow",
+    "file": "barlow-400.woff2",
+    "weight": "400"
+   },
+   {
+    "family": "Barlow",
+    "file": "barlow-600.woff2",
+    "weight": "600"
+   }
+  ]
+ },
+ "warm": {
+  "head": "DM Serif Display",
+  "body": "DM Sans",
+  "head_weight": 400,
+  "h2_weight": 400,
+  "upper_ui": false,
+  "head_spacing": "0",
+  "fallback_head": "Georgia, serif",
+  "faces": [
+   {
+    "family": "DM Serif Display",
+    "file": "dm-serif-display-400.woff2",
+    "weight": "400"
+   },
+   {
+    "family": "DM Sans",
+    "file": "dm-sans-400-700.woff2",
+    "weight": "400 700"
+   }
+  ]
+ },
+ "elegant": {
+  "head": "Cormorant Garamond",
+  "body": "Jost",
+  "head_weight": 700,
+  "h2_weight": 600,
+  "upper_ui": false,
+  "head_spacing": ".01em",
+  "fallback_head": "Georgia, serif",
+  "faces": [
+   {
+    "family": "Cormorant Garamond",
+    "file": "cormorant-garamond-600-700.woff2",
+    "weight": "600 700"
+   },
+   {
+    "family": "Jost",
+    "file": "jost-400-600.woff2",
+    "weight": "400 600"
+   }
+  ]
+ },
+ "clean": {
+  "head": "Lexend",
+  "body": "Source Sans 3",
+  "head_weight": 600,
+  "h2_weight": 600,
+  "upper_ui": false,
+  "head_spacing": "-.01em",
+  "fallback_head": "system-ui, sans-serif",
+  "faces": [
+   {
+    "family": "Lexend",
+    "file": "lexend-500-700.woff2",
+    "weight": "500 700"
+   },
+   {
+    "family": "Source Sans 3",
+    "file": "source-sans-3-400-700.woff2",
+    "weight": "400 700"
+   }
+  ]
+ },
+ "friendly": {
+  "head": "Fraunces",
+  "body": "DM Sans",
+  "head_weight": 700,
+  "h2_weight": 600,
+  "upper_ui": false,
+  "head_spacing": "0",
+  "fallback_head": "Georgia, serif",
+  "faces": [
+   {
+    "family": "Fraunces",
+    "file": "fraunces-600-700.woff2",
+    "weight": "600 700"
+   },
+   {
+    "family": "DM Sans",
+    "file": "dm-sans-400-700.woff2",
+    "weight": "400 700"
+   }
+  ]
+ }
+}

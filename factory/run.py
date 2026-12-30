@@ -285,6 +285,7 @@ def render(lead, trade, content):
     directions = (lead.get("source") or {}).get("maps_url") or \
         "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(f"{lead['business_name']} {full_address}")
     stars = (lead.get("rating") or {}).get("stars") or 0
+    style = load_json(PROJECT / "factory/styles.json", {}).get(lead["lead_id"], {})
     hours = fmt_hours(content.get("hours") or lead.get("hours"))
     weekdays = [r for r in hours if r[0] in ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")]
     if len(hours) == 7 and len({r[1] for r in hours}) == 1:
@@ -308,7 +309,9 @@ def render(lead, trade, content):
         hours=hours, today_hours=summary,
         map_embed_url="https://www.google.com/maps?output=embed&q=" + urllib.parse.quote(full_address),
         stars_text="★" * int(round(stars)), jsonld=jsonld, year=now().year, photos=pick_photos(lead["lead_id"], content),
-        style=load_json(PROJECT / "factory/styles.json", {}).get(lead["lead_id"], {}),
+        site_url=f"https://{lead['lead_id']}.{DOMAIN}",
+        favicon=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="{trade["palettes"][content["palette"]]["primary"]}"/><text x="32" y="44" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">{(lead["business_name"].strip() or "D")[0].upper()}</text></svg>',
+        style=style, theme=load_json(PROJECT / "factory/fonts.json", {}).get(style.get("font") or trade.get("font")),
     )
 
 
@@ -334,6 +337,8 @@ def qa(site_dir, lead, content):
                 pg.route("**/*", lambda r: r.abort() if r.request.url.startswith("http") else r.continue_())
                 pg.goto(url, wait_until="load")
                 pg.evaluate("Promise.all([...document.images].map(i => { i.loading = 'eager'; return i.decode().catch(() => {}); }))")
+                pg.evaluate("document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'))")
+                pg.wait_for_timeout(900)
                 text = pg.inner_text("body")
                 if name == "mobile":
                     overflow = pg.evaluate("document.documentElement.scrollWidth - window.innerWidth")

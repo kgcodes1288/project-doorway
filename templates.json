@@ -22,7 +22,8 @@
           "accent": "#38bdf8",
           "tint": "#f1f5f9"
         }
-      }
+      },
+      "font": "rugged"
     },
     "restaurant": {
       "label": "Restaurants, cafes, bakeries, food trucks",
@@ -46,7 +47,8 @@
           "accent": "#fcd34d",
           "tint": "#fbf1f1"
         }
-      }
+      },
+      "font": "warm"
     },
     "salon": {
       "label": "Hair, nails, barbers, spas",
@@ -70,7 +72,8 @@
           "accent": "#f0abfc",
           "tint": "#f7f1fb"
         }
-      }
+      },
+      "font": "elegant"
     },
     "auto": {
       "label": "Auto repair, tires, detailing",
@@ -94,7 +97,8 @@
           "accent": "#f97316",
           "tint": "#eef3f8"
         }
-      }
+      },
+      "font": "sporty"
     },
     "health": {
       "label": "Dental, chiropractic, physio, clinics",
@@ -118,7 +122,8 @@
           "accent": "#bbf7d0",
           "tint": "#f3f6f3"
         }
-      }
+      },
+      "font": "clean"
     },
     "fitness": {
       "label": "Gyms, yoga, martial arts studios",
@@ -142,7 +147,8 @@
           "accent": "#c4b5fd",
           "tint": "#f5f3ff"
         }
-      }
+      },
+      "font": "sporty"
     },
     "retail": {
       "label": "Local shops and boutiques",
@@ -166,7 +172,8 @@
           "accent": "#fbbf24",
           "tint": "#eff4ff"
         }
-      }
+      },
+      "font": "friendly"
     }
   }
 }

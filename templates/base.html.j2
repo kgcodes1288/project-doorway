@@ -6,6 +6,16 @@
 <meta name="robots" content="noindex, nofollow">
 <title>{{ lead.business_name }} | {{ lead.address.city }}, {{ lead.address.region }}</title>
 <meta name="description" content="{{ c.meta_description }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ lead.business_name }} | {{ lead.address.city }}, {{ lead.address.region }}">
+<meta property="og:description" content="{{ c.meta_description }}">
+<meta property="og:url" content="{{ site_url }}/">
+<meta property="og:image" content="{{ site_url }}/_doorway/desktop.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="800">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="{{ pal.primary }}">
+<link rel="icon" href="data:image/svg+xml,{{ favicon | urlencode }}">
 <script type="application/ld+json">{{ jsonld | tojson }}</script>
 <style>
   :root { --primary: {{ pal.primary }}; --accent: {{ pal.accent }}; --tint: {{ pal.tint }}; --ink: #1f2937; --muted: #4b5563; --line: #e5e7eb; }
@@ -75,25 +85,64 @@
   footer.site { padding: 28px 0; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line); }
   footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
   .muted { color: var(--muted); }
-{% if style.font == "rugged" %}
-  @font-face { font-family: "Oswald"; src: url("../../_fonts/oswald.woff2") format("woff2"); font-weight: 200 700; font-display: swap; }
-  @font-face { font-family: "Source Sans 3"; src: url("../../_fonts/source-sans-3.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
-  body { font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 18px; }
-  h1, h2, h3, .brand, .btn, .contact-card .phone { font-family: "Oswald", "Arial Narrow", system-ui, sans-serif; letter-spacing: .01em; }
-  h1 { font-weight: 700; letter-spacing: .005em; line-height: 1.08; }
-  h2 { font-weight: 600; font-size: clamp(1.7rem, 3.4vw, 2.3rem); }
+{% if theme %}
+{% for f in theme.faces %}  @font-face { font-family: "{{ f.family }}"; src: url("../../_fonts/{{ f.file }}") format("woff2"); font-weight: {{ f.weight }}; font-display: swap; }
+{% endfor %}  body { font-family: "{{ theme.body }}", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 18px; }
+  h1, h2, h3, .brand, .btn, .contact-card .phone, .eyebrow { font-family: "{{ theme.head }}", {{ theme.fallback_head }}; letter-spacing: {{ theme.head_spacing }}; }
+  h1 { font-weight: {{ theme.head_weight }}; line-height: 1.08; }
+  h2 { font-weight: {{ theme.h2_weight }}; font-size: clamp(1.7rem, 3.4vw, 2.3rem); }
   h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 12px; border-radius: 2px; background: var(--accent); }
   .cta h2::after { margin-left: auto; margin-right: auto; }
-  h3 { font-weight: 600; font-size: 1.2rem; letter-spacing: .02em; }
-  .brand { font-weight: 600; font-size: 1.25rem; text-transform: uppercase; letter-spacing: .04em; }
-  .btn { font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: .98rem; }
+  h3 { font-weight: {{ theme.h2_weight }}; font-size: 1.2rem; }
+  .brand { font-weight: {{ theme.h2_weight }}; font-size: 1.25rem;{% if theme.upper_ui %} text-transform: uppercase; letter-spacing: .04em;{% endif %} }
+  .btn { font-weight: {{ 400 if theme.head_weight == 400 else 600 }};{% if theme.upper_ui %} text-transform: uppercase; letter-spacing: .04em;{% endif %} font-size: .98rem; }
   .btn-sm { font-size: .9rem; }
-  .eyebrow { display: inline-block; margin: 0 0 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); font: 600 .85rem/1 "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+  .eyebrow { display: inline-block; margin: 0 0 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); font-size: .85rem; line-height: 1; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 {% endif %}
+  /* ---- pop: motion, depth, details (pure CSS) ---- */
+  .hero { padding-bottom: 110px; }
+  .hero-wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 70px; display: block; }
+  .card { transition: transform .25s ease, box-shadow .25s ease; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(17,24,39,.12); }
+  .card.has-photo .photo { transition: transform .5s ease; }
+  .card.has-photo:hover .photo { transform: scale(1.05); }
+  .btn { transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.18); filter: brightness(1.05); }
+  .rating { background: rgba(0,0,0,.22); padding: 8px 14px; border-radius: 999px; }
+  blockquote.card { position: relative; padding-top: 34px; }
+  blockquote.card::before { content: "\201C"; position: absolute; top: -6px; left: 16px; font: 700 4.2rem/1 Georgia, serif; color: var(--accent); opacity: .9; }
+  .reviewer { display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: #fff; font-weight: 700; font-size: .95rem; flex: none; }
+  .cta { position: relative; overflow: hidden; }
+  .cta-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cta-shade { position: absolute; inset: 0; background: color-mix(in srgb, var(--primary) 88%, #000); opacity: .9; }
+  .cta > .wrap { position: relative; }
+  .callbar { display: none; }
+  @media (max-width: 699px) {
+    body { padding-bottom: 76px; }
+    .callbar { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); box-shadow: 0 -6px 24px rgba(0,0,0,.12); backdrop-filter: blur(6px); }
+    .callbar .btn { justify-content: center; padding: 13px 10px; }
+    .callbar .btn-outline { border: 2px solid var(--primary); color: var(--primary); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-copy > * { animation: rise .7s ease both; }
+    .hero-copy > *:nth-child(2) { animation-delay: .08s; } .hero-copy > *:nth-child(3) { animation-delay: .16s; }
+    .hero-copy > *:nth-child(4) { animation-delay: .24s; } .hero-copy > *:nth-child(5) { animation-delay: .32s; }
+    .contact-card { animation: rise .8s .2s ease both; }
+  }
+  /* scroll effects, driven by the small script at the end of the page */
+  .top { transition: box-shadow .25s ease; }
+  .top.scrolled { box-shadow: 0 6px 20px rgba(17,24,39,.10); }
+  .progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+  .hero-bg { will-change: transform; }
+  .motion .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+  .motion .reveal.in { opacity: 1; transform: none; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
 <header class="top">
+  <div class="progress" aria-hidden="true"></div>
   <div class="wrap">
     <a class="brand" href="#">{{ lead.business_name }}</a>
     <a class="btn btn-primary btn-sm" href="tel:{{ tel }}">Call<span class="long">{{ lead.phone }}</span></a>
@@ -124,6 +173,7 @@
      {% if lead.service_area %}<p>Serving {{ lead.service_area | join(", ") }}</p>{% endif %}
    </aside>
   </div>
+  <svg class="hero-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,80 480,0 720,28 C960,56 1200,70 1440,24 L1440,70 L0,70 Z" fill="#fff"/></svg>
 </section>
 
 <section>
@@ -168,7 +218,7 @@
       {% for r in reviews %}
       <blockquote class="card">
         <p>"{{ r.text }}"</p>
-        <footer>{% if r.stars %}<span class="stars" aria-label="{{ r.stars }} stars">{{ "★" * r.stars }}</span> {% endif %}{{ r.author_first_name or "Google reviewer" }}</footer>
+        <footer class="reviewer"><span class="avatar" aria-hidden="true">{{ (r.author_first_name or "G")[0] | upper }}</span><span>{{ r.author_first_name or "Google reviewer" }}{% if r.stars %}<br><span class="stars" aria-label="{{ r.stars }} stars">{{ "★" * r.stars }}</span>{% endif %}</span></footer>
       </blockquote>
       {% endfor %}
     </div>
@@ -194,6 +244,7 @@
 </section>
 
 <section class="cta">
+  {% if photos.hero %}<img class="cta-bg" src="{{ photos.hero.sm }}" alt="" loading="lazy"><div class="cta-shade"></div>{% endif %}
   <div class="wrap">
     <h2>{{ c.closing_heading }}</h2>
     <p>{{ c.closing_text }}</p>
@@ -208,5 +259,37 @@
     <span>Website preview by Doorway</span>
   </div>
 </footer>
+<nav class="callbar" aria-label="Quick contact">
+  <a class="btn btn-accent" href="tel:{{ tel }}">Call now</a>
+  <a class="btn btn-outline" href="{{ directions_url }}" target="_blank" rel="noopener">Directions</a>
+</nav>
+<script>
+(function () {
+  if (!window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("motion");
+  var items = document.querySelectorAll("main section:not(.hero) h2, main .card, .about-photo, .map, table.hours, .cta .btn");
+  items.forEach(function (el) {
+    el.classList.add("reveal");
+    var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+    if (el.classList.contains("card")) el.style.setProperty("--d", Math.min(sibs, 5) * 0.08 + "s");
+  });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  } else { items.forEach(function (el) { el.classList.add("in"); }); }
+  var top = document.querySelector(".top"), bar = document.querySelector(".progress"), bg = document.querySelector(".hero-bg"), ticking = false;
+  function onScroll() {
+    var y = window.scrollY || 0, h = document.documentElement.scrollHeight - innerHeight;
+    if (top) top.classList.toggle("scrolled", y > 8);
+    if (bar) bar.style.transform = "scaleX(" + (h > 0 ? Math.min(y / h, 1) : 0) + ")";
+    if (bg && y < innerHeight * 1.2) bg.style.transform = "translate3d(0," + (y * 0.3).toFixed(1) + "px,0) scale(1.08)";
+    ticking = false;
+  }
+  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>
