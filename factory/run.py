@@ -246,6 +246,18 @@ def pick_photos(lead_id, content):
         out["services"].append(choose(cat, f"svc{i}") if cat != "none" else None)
     return out
 
+BRAND_COLORS = {"doordash": "#FF3008", "ubereats": "#06C167", "grubhub": "#FF8000"}
+
+
+def brand_icon(platform):
+    """Inline SVG of the platform's logo (Simple Icons, CC0) in its brand color, or empty for 'other'."""
+    f = PROJECT / "factory/brands" / f"{platform}.svg"
+    if platform not in BRAND_COLORS or not f.exists():
+        return ""
+    svg = re.sub(r"<title>.*?</title>", "", f.read_text())
+    return svg.replace('role="img"', f'aria-hidden="true" focusable="false" fill="{BRAND_COLORS[platform]}"', 1)
+
+
 # ---------- render ----------
 
 def fmt_time(t):
@@ -310,8 +322,8 @@ def render(lead, trade, content):
         map_embed_url="https://www.google.com/maps?output=embed&q=" + urllib.parse.quote(full_address),
         stars_text="★" * int(round(stars)), jsonld=jsonld, year=now().year, photos=pick_photos(lead["lead_id"], content),
         site_url=f"https://{lead['lead_id']}.{DOMAIN}",
-        order_links=[{**o, "name": o.get("label") or {"doordash": "DoorDash", "ubereats": "Uber Eats", "grubhub": "Grubhub"}.get(o["platform"], "our website")}
-                     for o in lead.get("order_links", [])],
+        order_links=[{**o, "name": o.get("label") or {"doordash": "DoorDash", "ubereats": "Uber Eats", "grubhub": "Grubhub"}.get(o["platform"], "our website"),
+                      "icon": brand_icon(o["platform"])} for o in lead.get("order_links", [])],
         favicon=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="{trade["palettes"][content["palette"]]["primary"]}"/><text x="32" y="44" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">{(lead["business_name"].strip() or "D")[0].upper()}</text></svg>',
         style=style, theme=load_json(PROJECT / "factory/fonts.json", {}).get(style.get("font") or trade.get("font")),
     )
