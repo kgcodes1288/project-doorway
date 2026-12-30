@@ -70,6 +70,8 @@
   .cta { background: var(--primary); color: #fff; text-align: center; }
   .cta h2 { margin-bottom: 12px; }
   .cta p { margin: 0 0 24px; opacity: .95; }
+  /* Phones turn phone numbers in text into links; on the colored bands keep them readable. */
+  .cta a:not(.btn), .hero a:not(.btn), .cta a[x-apple-data-detectors], .hero a[x-apple-data-detectors] { color: #fff !important; font-weight: 700; text-decoration: underline !important; text-underline-offset: 3px; }
   footer.site { padding: 28px 0; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line); }
   footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
   .muted { color: var(--muted); }
