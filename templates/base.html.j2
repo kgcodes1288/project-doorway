@@ -99,6 +99,21 @@
   .btn-sm { font-size: .9rem; }
   .eyebrow { display: inline-block; margin: 0 0 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); font-size: .85rem; line-height: 1; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 {% endif %}
+  /* ---- section tabs ---- */
+  .navlinks { display: none; gap: 2px; margin-left: auto; margin-right: 8px; }
+  .navlinks a, .tabs-m a { text-decoration: none; color: var(--ink); white-space: nowrap; transition: background .2s ease, color .2s ease; }
+  .navlinks a { padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: .95rem; }
+  .navlinks a:hover { background: var(--tint); color: var(--primary); }
+  .navlinks a.active { background: var(--tint); color: var(--primary); box-shadow: inset 0 -2px 0 var(--accent); }
+  .tabs-m { display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px 10px; border-top: 1px solid var(--line); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tabs-m::-webkit-scrollbar { display: none; }
+  .tabs-m a { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: .92rem; font-weight: 600; background: #fff; }
+  .tabs-m a.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  @media (min-width: 1000px) { .navlinks { display: flex; } .tabs-m { display: none; } }
+  main section[id] { scroll-margin-top: 150px; }
+  @media (min-width: 1000px) { main section[id] { scroll-margin-top: 112px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
   /* ---- pop: motion, depth, details (pure CSS) ---- */
   .hero { padding-bottom: 110px; }
   .hero-wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 70px; display: block; }
@@ -145,8 +160,11 @@
   <div class="progress" aria-hidden="true"></div>
   <div class="wrap">
     <a class="brand" href="#">{{ lead.business_name }}</a>
+    {% set tabs = [] %}{% if c.services %}{% set _ = tabs.append(("services", trade.services_heading)) %}{% endif %}{% set _ = tabs.append(("about", "About")) %}{% if reviews %}{% set _ = tabs.append(("reviews", "Reviews")) %}{% endif %}{% set _ = tabs.append(("visit", "Hours & location")) %}
+    <nav class="navlinks" aria-label="Sections">{% for id, label in tabs %}<a href="#{{ id }}" data-sec="{{ id }}">{{ label }}</a>{% endfor %}</nav>
     <a class="btn btn-primary btn-sm" href="tel:{{ tel }}">Call<span class="long">{{ lead.phone }}</span></a>
   </div>
+  <nav class="tabs-m" aria-label="Sections">{% for id, label in tabs %}<a href="#{{ id }}" data-sec="{{ id }}">{{ label }}</a>{% endfor %}</nav>
 </header>
 
 <main>
@@ -264,6 +282,23 @@
   <a class="btn btn-outline" href="{{ directions_url }}" target="_blank" rel="noopener">Directions</a>
 </nav>
 <script>
+(function () {
+  // Section tabs: highlight the section on screen, keep its tab visible in the phone tab row.
+  var links = document.querySelectorAll("[data-sec]"), row = document.querySelector(".tabs-m");
+  var secs = Array.prototype.map.call(document.querySelectorAll(".navlinks [data-sec]"), function (a) { return document.getElementById(a.dataset.sec); }).filter(Boolean);
+  function spy() {
+    var mark = innerHeight * 0.35, cur = null;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= mark) cur = s.id; });
+    links.forEach(function (a) {
+      var on = a.dataset.sec === cur;
+      if (on && !a.classList.contains("active") && row && row.contains(a)) row.scrollTo({ left: a.offsetLeft - 16, behavior: "smooth" });
+      a.classList.toggle("active", on);
+    });
+  }
+  var spyTick = false;
+  addEventListener("scroll", function () { if (!spyTick) { spyTick = true; requestAnimationFrame(function () { spy(); spyTick = false; }); } }, { passive: true });
+  spy();
+})();
 (function () {
   if (!window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.documentElement.classList.add("motion");
