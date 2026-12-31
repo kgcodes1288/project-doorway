@@ -7,6 +7,7 @@
       "accent": "#e3262f",
       "tint": "#f4f4f5",
       "on_accent": "#ffffff"
-    }
+    },
+    "motion": "pack"
   }
 }

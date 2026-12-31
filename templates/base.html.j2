@@ -88,7 +88,7 @@
 {% if theme %}
 {% for f in theme.faces %}  @font-face { font-family: "{{ f.family }}"; src: url("../../_fonts/{{ f.file }}") format("woff2"); font-weight: {{ f.weight }}; font-display: swap; }
 {% endfor %}  body { font-family: "{{ theme.body }}", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 18px; }
-  h1, h2, h3, .brand, .btn, .contact-card .phone, .eyebrow, .hero-name { font-family: "{{ theme.head }}", {{ theme.fallback_head }}; letter-spacing: {{ theme.head_spacing }}; }
+  h1, h2, h3, .brand, .btn, .contact-card .phone, .eyebrow, .hero-name, .ticker-row span, .track-meta { font-family: "{{ theme.head }}", {{ theme.fallback_head }}; letter-spacing: {{ theme.head_spacing }}; }
   h1 { font-weight: {{ theme.head_weight }}; line-height: 1.08; }
   h2 { font-weight: {{ theme.h2_weight }}; font-size: clamp(1.7rem, 3.4vw, 2.3rem); }
   h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 12px; border-radius: 2px; background: var(--accent); }
@@ -109,6 +109,30 @@
 
   .logo-sm svg { width: 52px; height: auto; display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,.25)); }
   .logo-hero svg { width: clamp(180px, 30vw, 260px); height: auto; display: block; margin: 0 0 18px; filter: drop-shadow(0 10px 22px rgba(0,0,0,.45)); }
+
+  /* ---- motion pack: ticker, slanted edges, sideways services track ---- */
+  main { overflow-x: clip; }
+  .ticker { position: relative; z-index: 2; margin: -34px -4% 8px; padding: 0; background: var(--accent); color: var(--on-accent); transform: rotate(-2.2deg); overflow: hidden; box-shadow: 0 10px 26px rgba(0,0,0,.18); }
+  .ticker-row { display: flex; align-items: center; gap: 26px; white-space: nowrap; padding: 16px 0; will-change: transform; }
+  .ticker-row span { font-weight: 700; font-size: clamp(1.4rem, 3.4vw, 2.3rem); text-transform: uppercase; letter-spacing: .04em; }
+  .ticker-row i { font-style: normal; font-size: 1.2rem; opacity: .8; }
+  .slant { clip-path: polygon(0 3.5vw, 100% 0, 100% calc(100% - 3.5vw), 0 100%); padding-top: calc(64px + 3.5vw); padding-bottom: calc(64px + 3.5vw); margin: -1px 0; }
+  .slant-rev { clip-path: polygon(0 0, 100% 3.5vw, 100% 100%, 0 calc(100% - 3.5vw)); }
+  .track-meta { display: flex; align-items: center; gap: 14px; margin: -8px 0 18px; font-weight: 700; font-size: .9rem; letter-spacing: .08em; color: var(--muted); }
+  .track-bar { flex: 1; max-width: 260px; height: 4px; border-radius: 2px; background: rgba(0,0,0,.1); overflow: hidden; }
+  .track-bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 2px; }
+  .track-hint::after { content: "Swipe \2192"; }
+  .track.pinned .track-hint::after { content: "Scroll \2193"; }
+  .track.pinned .track-sticky > .wrap { width: 100%; }
+  .track-viewport { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 4px 0 18px; }
+  .track-viewport::-webkit-scrollbar { display: none; }
+  .track-row { display: flex; gap: 20px; padding: 0 max(16px, calc((100vw - 1080px) / 2 + 16px)); width: max-content; }
+  .track-row .card { flex: 0 0 min(340px, 80vw); scroll-snap-align: center; }
+  .track.pinned .track-sticky { position: sticky; top: var(--hdr, 60px); height: calc(100vh - var(--hdr, 60px)); display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+  .track.pinned .track-viewport { overflow: visible; scroll-snap-type: none; }
+  .track.pinned .track-row { will-change: transform; }
+  .track.pinned .track-row .card { flex-basis: 360px; }
+  .track.pinned { clip-path: none; }
 
   .order-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; font-weight: 600; }
   .order-row > span { margin-right: 4px; }
@@ -213,6 +237,9 @@
   </div>
   <svg class="hero-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,80 480,0 720,28 C960,56 1200,70 1440,24 L1440,70 L0,70 Z" fill="#fff"/></svg>
 </section>
+{% if style.motion == "pack" and c.services %}
+<div class="ticker" aria-hidden="true"><div class="ticker-row">{% for _ in range(4) %}{% for s in c.services %}<span>{{ s.name }}</span><i>✦</i>{% endfor %}{% endfor %}</div></div>
+{% endif %}
 
 <section>
   <div class="wrap">
@@ -225,17 +252,23 @@
 </section>
 
 {% if c.services %}
-<section class="alt" id="services">
+{% set pack = style.motion == "pack" %}
+<section class="alt{% if pack %} slant track{% endif %}" id="services">
+  {% if pack %}<div class="track-sticky">{% endif %}
   <div class="wrap">
     <h2>{{ trade.services_heading }}</h2>
-    <div class="grid">
+    {% if pack %}<div class="track-meta" aria-hidden="true"><span class="track-count">01 / {{ "%02d" | format(c.services | length) }}</span><span class="track-bar"><i></i></span><span class="track-hint"></span></div>{% endif %}
+  {% if pack %}</div><div class="track-viewport">{% endif %}
+    <div class="{{ 'track-row' if pack else 'grid' }}">
       {% for s in c.services %}{% set ph = photos.services[loop.index0] %}
       {% if ph %}<div class="card has-photo"><img class="photo" src="{{ ph.sm }}" alt="" loading="lazy" width="800" height="500"><div class="body"><h3>{{ s.name }}</h3><p>{{ s.description }}</p></div></div>
       {% else %}<div class="card"><h3>{{ s.name }}</h3><p>{{ s.description }}</p></div>{% endif %}
       {% endfor %}
     </div>
+  {% if pack %}</div><div class="wrap">{% endif %}
     {% if order_links %}<div class="order-row"><span>Order for delivery or pickup:</span>{% for o in order_links %}<a class="btn order-btn" href="{{ o.url }}" target="_blank" rel="noopener">{{ o.icon | safe }}<span>{{ o.name }}</span></a>{% endfor %}</div>{% endif %}
   </div>
+  {% if pack %}</div>{% endif %}
 </section>
 {% endif %}
 
@@ -250,7 +283,7 @@
 </section>
 
 {% if reviews %}
-<section class="alt" id="reviews">
+<section class="alt{% if style.motion == 'pack' %} slant slant-rev{% endif %}" id="reviews">
   <div class="wrap">
     <h2>What customers say</h2>
     <div class="grid">
@@ -282,7 +315,7 @@
   </div>
 </section>
 
-<section class="cta">
+<section class="cta{% if style.motion == 'pack' %} slant{% endif %}">
   {% if photos.hero %}<img class="cta-bg" src="{{ photos.hero.sm }}" alt="" loading="lazy"><div class="cta-shade"></div>{% endif %}
   <div class="wrap">
     <h2>{{ c.closing_heading }}</h2>
@@ -317,6 +350,13 @@
       a.classList.toggle("active", on);
     });
   }
+  var tv = document.querySelector(".track-viewport");
+  if (tv) tv.addEventListener("scroll", function () {
+    var tr = tv.closest(".track"); if (!tr || tr.classList.contains("pinned")) return;
+    var max = tv.scrollWidth - tv.clientWidth, p = max > 0 ? tv.scrollLeft / max : 0, n = tv.querySelector(".track-row").children.length;
+    var cnt = tr.querySelector(".track-count"); if (cnt) cnt.textContent = String(Math.min(n, Math.round(p * (n - 1)) + 1)).padStart(2, "0") + " / " + String(n).padStart(2, "0");
+    var fill = tr.querySelector(".track-bar i"); if (fill) fill.style.width = (p * 100).toFixed(1) + "%";
+  }, { passive: true });
   var spyTick = false;
   addEventListener("scroll", function () { if (!spyTick) { spyTick = true; requestAnimationFrame(function () { spy(); spyTick = false; }); } }, { passive: true });
   spy();
@@ -336,12 +376,35 @@
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
     items.forEach(function (el) { io.observe(el); });
   } else { items.forEach(function (el) { el.classList.add("in"); }); }
+  var tickerRow = document.querySelector(".ticker-row"), track = document.querySelector(".track"), trow, tsticky, tdist = 0;
+  function setupTrack() {
+    if (!track) return;
+    trow = track.querySelector(".track-row"); tsticky = track.querySelector(".track-sticky");
+    var hdr = document.querySelector(".top").offsetHeight; track.style.setProperty("--hdr", hdr + "px");
+    if (innerWidth >= 1000) {
+      track.classList.add("pinned");
+      tdist = Math.max(0, trow.scrollWidth - innerWidth);
+      track.style.height = (innerHeight - hdr + tdist) + "px";
+    } else { track.classList.remove("pinned"); track.style.height = ""; trow.style.transform = ""; tdist = 0; }
+  }
+  function stepTrack() {
+    if (!track || !track.classList.contains("pinned")) return;
+    var hdr = parseFloat(track.style.getPropertyValue("--hdr")) || 60, r = track.getBoundingClientRect();
+    var total = track.offsetHeight - (innerHeight - hdr), p = total > 0 ? Math.min(Math.max((hdr - r.top) / total, 0), 1) : 0;
+    trow.style.transform = "translate3d(" + (-p * tdist).toFixed(1) + "px,0,0)";
+    var n = trow.children.length, cur = Math.min(n, Math.floor(p * (n - 1) + 1.5));
+    var cnt = track.querySelector(".track-count"); if (cnt) cnt.textContent = String(cur).padStart(2, "0") + " / " + String(n).padStart(2, "0");
+    var fill = track.querySelector(".track-bar i"); if (fill) fill.style.width = (p * 100).toFixed(1) + "%";
+  }
+  setupTrack(); addEventListener("resize", function () { setupTrack(); stepTrack(); });
   var top = document.querySelector(".top"), bar = document.querySelector(".progress"), bg = document.querySelector(".hero-bg"), ticking = false;
   function onScroll() {
     var y = window.scrollY || 0, h = document.documentElement.scrollHeight - innerHeight;
     if (top) top.classList.toggle("scrolled", y > 8);
     if (bar) bar.style.transform = "scaleX(" + (h > 0 ? Math.min(y / h, 1) : 0) + ")";
     if (bg && y < innerHeight * 1.2) bg.style.transform = "translate3d(0," + (y * 0.3).toFixed(1) + "px,0) scale(1.08)";
+    if (tickerRow) tickerRow.style.transform = "translate3d(" + (-(y * 0.45) % (tickerRow.scrollWidth / 4)).toFixed(1) + "px,0,0)";
+    stepTrack();
     ticking = false;
   }
   addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
