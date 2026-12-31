@@ -397,13 +397,24 @@
     var fill = track.querySelector(".track-bar i"); if (fill) fill.style.width = (p * 100).toFixed(1) + "%";
   }
   setupTrack(); addEventListener("resize", function () { setupTrack(); stepTrack(); });
+  // Ticker: rolls on its own at reading speed, scrolling the page gives it a push.
+  if (tickerRow) {
+    var tOff = 0, tLast = performance.now(), tY = window.scrollY || 0, tBoost = 0;
+    (function roll(now) {
+      var dt = Math.min(now - tLast, 64) / 1000; tLast = now;
+      var y = window.scrollY || 0; tBoost += Math.abs(y - tY) * 0.04; tY = y;
+      tOff += 55 * dt + tBoost; tBoost *= 0.88;
+      var set = tickerRow.scrollWidth / 4; if (set > 0) tOff %= set;
+      tickerRow.style.transform = "translate3d(" + (-tOff).toFixed(1) + "px,0,0)";
+      requestAnimationFrame(roll);
+    })(tLast);
+  }
   var top = document.querySelector(".top"), bar = document.querySelector(".progress"), bg = document.querySelector(".hero-bg"), ticking = false;
   function onScroll() {
     var y = window.scrollY || 0, h = document.documentElement.scrollHeight - innerHeight;
     if (top) top.classList.toggle("scrolled", y > 8);
     if (bar) bar.style.transform = "scaleX(" + (h > 0 ? Math.min(y / h, 1) : 0) + ")";
     if (bg && y < innerHeight * 1.2) bg.style.transform = "translate3d(0," + (y * 0.3).toFixed(1) + "px,0) scale(1.08)";
-    if (tickerRow) tickerRow.style.transform = "translate3d(" + (-(y * 0.45) % (tickerRow.scrollWidth / 4)).toFixed(1) + "px,0,0)";
     stepTrack();
     ticking = false;
   }
