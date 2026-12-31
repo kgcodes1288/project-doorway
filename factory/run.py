@@ -297,7 +297,7 @@ def render(lead, trade, content):
     directions = (lead.get("source") or {}).get("maps_url") or \
         "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(f"{lead['business_name']} {full_address}")
     stars = (lead.get("rating") or {}).get("stars") or 0
-    style = load_json(PROJECT / "factory/styles.json", {}).get(lead["lead_id"], {})
+    style = {"motion": "pack", **load_json(PROJECT / "factory/styles.json", {}).get(lead["lead_id"], {})}  # motion effects on for every site unless a site sets "off"
     hours = fmt_hours(content.get("hours") or lead.get("hours"))
     weekdays = [r for r in hours if r[0] in ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")]
     if len(hours) == 7 and len({r[1] for r in hours}) == 1:

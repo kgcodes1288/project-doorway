@@ -381,7 +381,7 @@
     if (!track) return;
     trow = track.querySelector(".track-row"); tsticky = track.querySelector(".track-sticky");
     var hdr = document.querySelector(".top").offsetHeight; track.style.setProperty("--hdr", hdr + "px");
-    if (innerWidth >= 1000) {
+    if (innerWidth >= 1000 && trow.scrollWidth - innerWidth > 120) {
       track.classList.add("pinned");
       tdist = Math.max(0, trow.scrollWidth - innerWidth);
       track.style.height = (innerHeight - hdr + tdist) + "px";
