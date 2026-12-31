@@ -88,7 +88,7 @@
 {% if theme %}
 {% for f in theme.faces %}  @font-face { font-family: "{{ f.family }}"; src: url("../../_fonts/{{ f.file }}") format("woff2"); font-weight: {{ f.weight }}; font-display: swap; }
 {% endfor %}  body { font-family: "{{ theme.body }}", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 18px; }
-  h1, h2, h3, .brand, .btn, .contact-card .phone, .eyebrow { font-family: "{{ theme.head }}", {{ theme.fallback_head }}; letter-spacing: {{ theme.head_spacing }}; }
+  h1, h2, h3, .brand, .btn, .contact-card .phone, .eyebrow, .hero-name { font-family: "{{ theme.head }}", {{ theme.fallback_head }}; letter-spacing: {{ theme.head_spacing }}; }
   h1 { font-weight: {{ theme.head_weight }}; line-height: 1.08; }
   h2 { font-weight: {{ theme.h2_weight }}; font-size: clamp(1.7rem, 3.4vw, 2.3rem); }
   h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 12px; border-radius: 2px; background: var(--accent); }
@@ -99,6 +99,14 @@
   .btn-sm { font-size: .9rem; }
   .eyebrow { display: inline-block; margin: 0 0 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); font-size: .85rem; line-height: 1; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 {% endif %}
+  /* ---- business name: logo badge in the header, big name line in the hero ---- */
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; font-size: 1.3rem !important; font-weight: 700 !important; color: var(--ink); }
+  .brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mark { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--primary); color: #fff; font-size: 1.25rem; font-weight: 700; line-height: 1; box-shadow: inset 0 -3px 0 var(--accent); text-transform: uppercase; }
+  @media (min-width: 1000px) { .brand { font-size: 1.45rem !important; } .mark { width: 42px; height: 42px; font-size: 1.35rem; } }
+  .hero-name { font-size: clamp(1.35rem, 3vw, 1.9rem); font-weight: 700; line-height: 1.15; color: var(--accent); margin: 0 0 10px; text-shadow: 0 1px 10px rgba(0,0,0,.35); }
+  .hero-name::after { content: ""; display: block; width: 48px; height: 3px; margin-top: 10px; border-radius: 2px; background: currentColor; opacity: .85; }
+
   .order-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; font-weight: 600; }
   .order-row > span { margin-right: 4px; }
   .order-btn { background: #fff; color: #111827 !important; border: 1px solid rgba(17,24,39,.12); box-shadow: 0 2px 8px rgba(0,0,0,.08); text-transform: none !important; letter-spacing: 0 !important; }
@@ -165,7 +173,7 @@
 <header class="top">
   <div class="progress" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="brand" href="#">{{ lead.business_name }}</a>
+    <a class="brand" href="#"><span class="mark" aria-hidden="true">{{ (lead.business_name.strip() or "D")[0] | upper }}</span><span class="brand-name">{{ lead.business_name }}</span></a>
     {% set tabs = [] %}{% if c.services %}{% set _ = tabs.append(("services", trade.services_heading)) %}{% endif %}{% set _ = tabs.append(("about", "About")) %}{% if reviews %}{% set _ = tabs.append(("reviews", "Reviews")) %}{% endif %}{% set _ = tabs.append(("visit", "Hours & location")) %}
     <nav class="navlinks" aria-label="Sections">{% for id, label in tabs %}<a href="#{{ id }}" data-sec="{{ id }}">{{ label }}</a>{% endfor %}</nav>
     <a class="btn btn-primary btn-sm" href="tel:{{ tel }}">Call<span class="long">{{ lead.phone }}</span></a>
@@ -179,6 +187,7 @@
   <div class="wrap hero-grid">
    <div class="hero-copy">
     {% if style.eyebrow %}<div class="eyebrow">{{ style.eyebrow }}</div>{% endif %}
+    {% if not c.headline.lower().startswith(lead.business_name.lower()[:12]) %}<div class="hero-name">{{ lead.business_name }}</div>{% endif %}
     <h1>{{ c.headline }}</h1>
     <p>{{ c.subheadline }}</p>
     <div class="actions">
