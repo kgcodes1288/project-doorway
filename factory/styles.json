@@ -1,5 +1,12 @@
 {
   "ajs-tree-care-seffner": {
-    "eyebrow": "Tree care \u00b7 Hillsborough County"
+    "eyebrow": "Professional tree service",
+    "logo": "logos/ajs/logo.svg",
+    "palette": {
+      "primary": "#141416",
+      "accent": "#e3262f",
+      "tint": "#f4f4f5",
+      "on_accent": "#ffffff"
+    }
   }
 }

@@ -18,7 +18,7 @@
 <link rel="icon" href="data:image/svg+xml,{{ favicon | urlencode }}">
 <script type="application/ld+json">{{ jsonld | tojson }}</script>
 <style>
-  :root { --primary: {{ pal.primary }}; --accent: {{ pal.accent }}; --tint: {{ pal.tint }}; --ink: #1f2937; --muted: #4b5563; --line: #e5e7eb; }
+  :root { --primary: {{ pal.primary }}; --accent: {{ pal.accent }}; --tint: {{ pal.tint }}; --on-accent: {{ pal.on_accent or "#111827" }}; --ink: #1f2937; --muted: #4b5563; --line: #e5e7eb; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: #fff; }
@@ -29,7 +29,7 @@
   .brand { font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; text-decoration: none; white-space: nowrap; }
   .btn-primary { background: var(--primary); color: #fff; }
-  .btn-accent { background: var(--accent); color: #111827; }
+  .btn-accent { background: var(--accent); color: var(--on-accent); }
   .btn-ghost { border: 2px solid rgba(255,255,255,.7); color: #fff; }
   .btn-sm { padding: 8px 14px; font-size: .95rem; }
   .hero { position: relative; overflow: hidden; background: var(--primary); color: #fff; padding: 80px 0 72px; }
@@ -107,6 +107,9 @@
   .hero-name { font-size: clamp(1.35rem, 3vw, 1.9rem); font-weight: 700; line-height: 1.15; color: var(--accent); margin: 0 0 10px; text-shadow: 0 1px 10px rgba(0,0,0,.35); }
   .hero-name::after { content: ""; display: block; width: 48px; height: 3px; margin-top: 10px; border-radius: 2px; background: currentColor; opacity: .85; }
 
+  .logo-sm svg { width: 52px; height: auto; display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,.25)); }
+  .logo-hero svg { width: clamp(180px, 30vw, 260px); height: auto; display: block; margin: 0 0 18px; filter: drop-shadow(0 10px 22px rgba(0,0,0,.45)); }
+
   .order-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; font-weight: 600; }
   .order-row > span { margin-right: 4px; }
   .order-btn { background: #fff; color: #111827 !important; border: 1px solid rgba(17,24,39,.12); box-shadow: 0 2px 8px rgba(0,0,0,.08); text-transform: none !important; letter-spacing: 0 !important; }
@@ -173,7 +176,7 @@
 <header class="top">
   <div class="progress" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="brand" href="#"><span class="mark" aria-hidden="true">{{ (lead.business_name.strip() or "D")[0] | upper }}</span><span class="brand-name">{{ lead.business_name }}</span></a>
+    <a class="brand" href="#">{% if logo_svg %}<span class="logo-sm" aria-hidden="true">{{ logo_svg | safe }}</span>{% else %}<span class="mark" aria-hidden="true">{{ (lead.business_name.strip() or "D")[0] | upper }}</span>{% endif %}<span class="brand-name">{{ lead.business_name }}</span></a>
     {% set tabs = [] %}{% if c.services %}{% set _ = tabs.append(("services", trade.services_heading)) %}{% endif %}{% set _ = tabs.append(("about", "About")) %}{% if reviews %}{% set _ = tabs.append(("reviews", "Reviews")) %}{% endif %}{% set _ = tabs.append(("visit", "Hours & location")) %}
     <nav class="navlinks" aria-label="Sections">{% for id, label in tabs %}<a href="#{{ id }}" data-sec="{{ id }}">{{ label }}</a>{% endfor %}</nav>
     <a class="btn btn-primary btn-sm" href="tel:{{ tel }}">Call<span class="long">{{ lead.phone }}</span></a>
@@ -187,7 +190,8 @@
   <div class="wrap hero-grid">
    <div class="hero-copy">
     {% if style.eyebrow %}<div class="eyebrow">{{ style.eyebrow }}</div>{% endif %}
-    {% if not c.headline.lower().startswith(lead.business_name.lower()[:12]) %}<div class="hero-name">{{ lead.business_name }}</div>{% endif %}
+    {% if logo_svg %}<div class="logo-hero">{{ logo_svg | safe }}</div>
+    {% elif not c.headline.lower().startswith(lead.business_name.lower()[:12]) %}<div class="hero-name">{{ lead.business_name }}</div>{% endif %}
     <h1>{{ c.headline }}</h1>
     <p>{{ c.subheadline }}</p>
     <div class="actions">

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 264" role="img" aria-label="AJ's Tree Care &amp; More">
+  <defs>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9ced6"/><stop offset=".5" stop-color="#8d949e"/><stop offset="1" stop-color="#eef1f5"/>
+    </linearGradient>
+    <linearGradient id="redchrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff6b6b"/><stop offset=".42" stop-color="#e3262f"/><stop offset=".55" stop-color="#9b0d16"/><stop offset="1" stop-color="#e3262f"/>
+    </linearGradient>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1c1f"/><stop offset="1" stop-color="#050506"/>
+    </linearGradient>
+    <clipPath id="inner"><path d="M150 26 L268 82 L268 182 L150 238 L32 182 L32 82 Z"/></clipPath>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#000" flood-opacity=".7"/></filter>
+  </defs>
+
+  <!-- shield: red rim, chrome edge, black field -->
+  <path d="M150 4 L290 70 L290 194 L150 260 L10 194 L10 70 Z" fill="#e3262f"/>
+  <path d="M150 14 L280 76 L280 188 L150 250 L20 188 L20 76 Z" fill="url(#chrome)"/>
+  <path d="M150 22 L272 80 L272 184 L150 242 L28 184 L28 80 Z" fill="url(#night)"/>
+
+  <g clip-path="url(#inner)">
+    <!-- subtle hex mesh -->
+    <g stroke="#ffffff" stroke-opacity=".05" fill="none" stroke-width="1">
+      <path d="M40 60 h20 l10 17 l-10 17 h-20 l-10 -17 z M80 60 h20 l10 17 l-10 17 h-20 l-10 -17 z M120 60 h20 l10 17 l-10 17 h-20 l-10 -17 z M160 60 h20 l10 17 l-10 17 h-20 l-10 -17 z M200 60 h20 l10 17 l-10 17 h-20 l-10 -17 z M240 60 h20 l10 17 l-10 17 h-20 l-10 -17 z"/>
+    </g>
+    <!-- pine tree line -->
+    <path fill="#1c5f26" d="M66 76.0 L72.3 94.2 L59.7 94.2 Z M66 89.4 L76.7 109.1 L55.4 109.1 Z M66 102.9 L81.0 124.0 L51.0 124.0 Z"/>
+    <path fill="#1c5f26" d="M234 76.0 L240.3 94.2 L227.7 94.2 Z M234 89.4 L244.7 109.1 L223.3 109.1 Z M234 102.9 L249.0 124.0 L219.0 124.0 Z"/>
+    <path fill="#2e9b3a" d="M100 62.0 L108.4 86.3 L91.6 86.3 Z M100 79.9 L114.2 106.2 L85.8 106.2 Z M100 97.8 L120.0 126.0 L80.0 126.0 Z"/>
+    <path fill="#2e9b3a" d="M200 62.0 L208.4 86.3 L191.6 86.3 Z M200 79.9 L214.2 106.2 L185.8 106.2 Z M200 97.8 L220.0 126.0 L180.0 126.0 Z"/>
+    <path fill="#7ed321" d="M150 38.0 L161.3 73.0 L138.7 73.0 Z M150 63.8 L169.2 101.5 L130.8 101.5 Z M150 89.5 L177.0 130.0 L123.0 130.0 Z"/>
+    <rect x="147" y="124" width="6" height="8" fill="#5b3a1e"/>
+    <path d="M30 136 C 70 124, 110 120, 150 122 C 190 120, 230 124, 270 136 L 270 150 L 30 150 Z" fill="#2a1a0e"/>
+    <path d="M44 134 C 90 126, 120 125, 150 126 C 180 125, 210 126, 256 134" stroke="#5b3a1e" stroke-width="2" fill="none" opacity=".8"/>
+  </g>
+
+  <!-- AJ's -->
+  <g filter="url(#shadow)" font-family="Oswald, 'Arial Narrow', Impact, sans-serif" font-weight="700" transform="translate(150 0) scale(1.16 1) translate(-150 0)">
+    <text x="146" y="192" text-anchor="middle" font-size="96" letter-spacing="1" fill="#111114" stroke="#111114" stroke-width="11" stroke-linejoin="round">AJ<tspan font-size="50" dy="-38">'s</tspan></text>
+    <text x="146" y="192" text-anchor="middle" font-size="96" letter-spacing="1" fill="url(#redchrome)" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">AJ<tspan font-size="50" dy="-38">'s</tspan></text>
+  </g>
+  <!-- sparkle -->
+  <g fill="#ffffff">
+    <path d="M110 112 l2.5 7 l7 2.5 l-7 2.5 l-2.5 7 l-2.5 -7 l-7 -2.5 l7 -2.5 z"/>
+    <path d="M196 150 l1.6 4.4 l4.4 1.6 l-4.4 1.6 l-1.6 4.4 l-1.6 -4.4 l-4.4 -1.6 l4.4 -1.6 z" opacity=".85"/>
+  </g>
+
+  <!-- silver banner -->
+  <g filter="url(#shadow)">
+    <path d="M30 196 H270 L262 224 H38 Z" fill="url(#chrome)" stroke="#2a2a2e" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="150" y="218" text-anchor="middle" font-family="Oswald, 'Arial Narrow', sans-serif" font-weight="700" font-size="21" letter-spacing="2.2" fill="#111114">TREE CARE &amp; MORE</text>
+  </g>
+</svg>
